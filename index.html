@@ -1,0 +1,559 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"></head><body><title>札幌行程手冊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="2027 年 1 月札幌五天四夜的行程手冊，唯讀版。兩個分頁：航班與住宿、每日行程時間軸（含交通方式、停留時間、票價與雨雪備案）。像旅行手帳，可用手機瀏覽。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+/* Layout: night-blue hero and sticky tab bar over a snow-grey page; amber marks "now / action", ice-blue marks transport. Timeline cards for days, plain forms for ledger and checklist. */
+:root{
+  --bg:#F3F5F6; --surface:#FFFFFF; --surface2:#E3EAEE; --ink:#12202E; --ink2:#4A5866; --line:#CBD6DD;
+  --night:#1B2E42; --night-ink:#F3F5F6; --night-dim:#B7C6D3;
+  --amber:#E2A84B; --amber-ink:#8F540E; --amber-soft:#FBEFD6;
+  --ice:#9CC3DD; --ice-ink:#2C6A92; --ice-soft:#E3EEF6;
+  --ok:#2F7A66; --danger:#B4443A; --shadow:0 1px 2px rgba(18,32,46,.06);
+  --f-d:'Noto Serif TC',Georgia,'Songti TC',serif;
+  --f-b:'Noto Sans TC',system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A26; --surface:#16273A; --surface2:#1D3248; --ink:#EAF0F4; --ink2:#A9B8C5; --line:#2D4459;
+    --night:#0A141D; --amber-ink:#F0C27A; --amber-soft:#33291A; --ice-ink:#8DBBD8; --ice-soft:#17304A;
+    --ok:#6CC3A8; --danger:#EE8B80; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A26; --surface:#16273A; --surface2:#1D3248; --ink:#EAF0F4; --ink2:#A9B8C5; --line:#2D4459;
+  --night:#0A141D; --amber-ink:#F0C27A; --amber-soft:#33291A; --ice-ink:#8DBBD8; --ice-soft:#17304A;
+  --ok:#6CC3A8; --danger:#EE8B80; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--night);z-index:10}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1,h2,h3{text-wrap:balance}
+a{color:var(--ice-ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ic{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{background:var(--night);color:var(--night-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px;overflow:hidden}
+.hero .in{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.hero-t{min-width:0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.hero h1{font-family:var(--f-d);font-size:clamp(34px,8vw,52px);line-height:1.15;margin-top:6px}
+.hero-sub{color:var(--night-dim);margin-top:8px}
+.count{display:inline-block;margin-top:14px;background:var(--amber);color:#12202E;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.hero svg.scene{width:min(34vw,230px);height:auto;flex:none}
+
+/* sticky nav */
+.stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tabs{background:var(--night)}
+.tabs .in{display:grid;grid-template-columns:repeat(2,1fr)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px 9px;color:var(--night-dim);text-decoration:none;font-size:14px;font-weight:500;border-bottom:3px solid transparent;min-width:0;white-space:nowrap}
+.tabs a[aria-current="page"]{color:#fff;border-bottom-color:var(--amber);font-weight:700}
+@media (min-width:640px){.tabs a{flex-direction:row;justify-content:center;gap:8px;font-size:16px;padding:13px 4px 11px}}
+.days{background:var(--surface);border-bottom:1px solid var(--line)}
+.days .in{display:grid;grid-template-columns:repeat(5,1fr)}
+.dbtn{background:none;border:0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;cursor:pointer;color:var(--ink2);min-width:0}
+.dbtn::before{content:"";position:absolute;top:13px;left:0;right:0;height:2px;background:var(--line)}
+.dbtn:first-child::before{left:50%}
+.dbtn:last-child::before{right:50%}
+.dbtn .pt{width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--ice-ink);position:relative}
+.dbtn[aria-current="true"] .pt{background:var(--amber);border-color:var(--amber);transform:scale(1.35)}
+.dbtn small{font-size:12px;letter-spacing:.08em;margin-top:3px}
+.dbtn b{font-size:15px;color:var(--ink)}
+.dbtn i{font-style:normal;font-size:12.5px;display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (min-width:640px){.dbtn i{display:block}}
+
+.banner{background:var(--amber-soft);color:var(--amber-ink);border-bottom:1px solid var(--line);font-size:14px;padding:8px 0}
+main{padding-block:28px 72px}
+.page[hidden]{display:none}
+.pt-h{margin-bottom:20px}
+.pt-h h2{font-family:var(--f-d);font-size:clamp(26px,5vw,34px);line-height:1.25;margin-top:2px}
+.pt-h p{color:var(--ink2);margin-top:6px}
+.eb{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ice-ink);font-weight:700}
+h3.sec{font-family:var(--f-d);font-size:21px;margin:36px 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:500;text-decoration:none;color:var(--ink);line-height:1.3;font-size:15px}
+.btn:hover{background:var(--surface2)}
+.btn.pri{background:var(--amber);border-color:var(--amber);color:#12202E;font-weight:700}
+.btn.pri:hover{filter:brightness(.96)}
+.btn.sm{padding:5px 10px;font-size:14px}
+.btn.dng{color:var(--danger);border-color:var(--danger)}
+.lnk{display:inline-flex;align-items:center;gap:4px;font-weight:500;font-size:14.5px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field>span{font-size:13px;color:var(--ink2);font-weight:500}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+textarea{resize:vertical;min-height:44px}
+
+/* flights */
+.flight{padding:0;overflow:hidden}
+.flight-h{background:var(--night);color:var(--night-ink);padding:10px 18px;display:flex;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap}
+.flight-h b{color:var(--amber);letter-spacing:.08em}
+.flight-b{padding:18px}
+.route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.route .ap b{font-family:var(--f-d);font-size:34px;line-height:1.1;display:block}
+.route .ap span{display:block;font-size:14px;color:var(--ink2)}
+.route .ap.r{text-align:right}
+.route .mid{display:flex;align-items:center;gap:8px;color:var(--ice-ink);min-width:0}
+.route .mid::before,.route .mid::after{content:"";flex:1;border-top:2px dashed var(--line)}
+.times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;margin-bottom:2px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{background:var(--ice-soft);color:var(--ice-ink);border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:500}
+.tag.am{background:var(--amber-soft);color:var(--amber-ink)}
+.hotel{display:grid;gap:18px}
+.hotel h3{font-family:var(--f-d);font-size:26px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px}
+.kv dt{color:var(--ink2);font-size:14px}
+.kv dd{margin:0}
+.nights{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.night{border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.night b{display:block}
+.note-in{margin-top:14px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{font-size:13px;color:var(--ink2);letter-spacing:.06em;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;counter-reset:s}
+.steps>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps b{display:block}
+.chk{display:grid;gap:10px}
+.chk .card{display:grid;gap:2px}
+.chk b{font-size:13px;letter-spacing:.1em;color:var(--amber-ink)}
+
+/* itinerary */
+.dayhead{scroll-margin-top:140px;margin-bottom:12px}
+.dayhead .eb{color:var(--amber-ink)}
+.dayhead h2{font-family:var(--f-d);font-size:clamp(24px,5vw,32px);line-height:1.25}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.fact b{color:var(--ink2);font-weight:500;margin-right:6px}
+.alert{background:var(--amber-soft);color:var(--ink);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14.5px}
+.alert b{color:var(--amber-ink)}
+.tl{list-style:none;padding:0;margin:18px 0 0}
+.tr{display:grid;grid-template-columns:58px 18px minmax(0,1fr);column-gap:10px}
+@media (min-width:640px){.tr{grid-template-columns:84px 18px minmax(0,1fr);column-gap:14px}}
+.tm{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;padding-top:16px;font-size:15px;line-height:1.3}
+.tm.w{font-size:14px;color:var(--amber-ink)}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+.tr:first-child .rail::before{top:22px}
+.tr:last-child .rail::before{bottom:calc(100% - 22px)}
+.dot{position:absolute;left:3px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--amber);border:2px solid var(--bg)}
+.vdot{position:absolute;left:2px;top:50%;margin-top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ice-soft);border:2px solid var(--ice-ink)}
+.vi{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
+.vc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px 4px 8px;font-size:13.5px;font-weight:500;background:var(--ice-soft);color:var(--ice-ink)}
+.vc .ic{width:16px;height:16px}
+.vc[data-m="walk"]{background:var(--surface2);color:var(--ink2)}
+.vc[data-m="tour"]{background:var(--amber-soft);color:var(--amber-ink)}
+.sc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:6px 0 10px;box-shadow:var(--shadow)}
+.sc h3{font-size:18px;line-height:1.35;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.dur{background:var(--amber-soft);color:var(--amber-ink);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+.sc p{color:var(--ink2);font-size:15px;margin-top:4px}
+.sc .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.lodge{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--night);color:var(--night-ink);border-radius:14px;padding:14px 18px}
+.lodge b{font-family:var(--f-d);font-size:18px}
+.lodge span{color:var(--night-dim);font-size:14px}
+.lodge a{color:var(--amber)}
+details.gd{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+details.gd summary{cursor:pointer;padding:13px 18px;font-weight:700;list-style:none}
+details.gd summary::after{content:"＋";float:right;color:var(--ice-ink)}
+details.gd[open] summary::after{content:"－"}
+.gd-b{padding:2px 18px 18px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.gd-b h4{font-size:15px;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13.5px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer}
+.fbtn[aria-pressed="true"]{background:var(--night);border-color:var(--night);color:var(--night-ink)}
+.food{display:flex;flex-direction:column;gap:2px}
+.food .k{font-size:12.5px;color:var(--ice-ink);font-weight:700;letter-spacing:.06em}
+.food h4{font-size:17px}
+.food .jp{font-size:14px;color:var(--ink2)}
+.food .for{font-size:13px;color:var(--amber-ink);margin-top:2px}
+.food.seen{opacity:.72}
+.food .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.food .seenb{display:inline-block;background:var(--ok);color:#fff;border-radius:999px;padding:0 9px;font-size:12px;font-weight:700;margin-left:6px}
+.food .links{margin-top:6px}
+
+/* ledger */
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.tot .card b{font-family:var(--f-d);font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums;display:block}
+.tot .card span{font-size:13.5px;color:var(--ink2)}
+.tot .card.hi{background:var(--night);color:var(--night-ink);border-color:var(--night)}
+.tot .card.hi span{color:var(--night-dim)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.formgrid .wide{grid-column:1/-1}
+.bar{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.bar .tr2{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar .tr2 i{display:block;height:100%;background:var(--amber);border-radius:999px}
+.bar span:last-child{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.people h4{font-size:16px}
+.ln{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.pos{color:var(--ok);font-weight:700}
+.neg{color:var(--danger);font-weight:700}
+.dg{font-weight:700;margin:22px 0 8px;font-size:15px;color:var(--ink2);display:flex;justify-content:space-between}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;align-items:center}
+.ex .t1{font-weight:700;overflow-wrap:anywhere}
+.ex .t2{font-size:13.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.ex .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;font-size:17px}
+.ex .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.cat{border-radius:999px;padding:0 9px;font-size:12.5px;font-weight:700;background:var(--ice-soft);color:var(--ice-ink)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink2)}
+
+/* packing */
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.prog .tr2{flex:1;height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.prog .tr2 i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .3s}
+.prog b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}
+@media (max-width:560px){.addrow{grid-template-columns:1fr 1fr}.addrow input{grid-column:1/-1}}
+.pk h4{font-size:15px;color:var(--ink2);margin:22px 0 8px;letter-spacing:.04em}
+.pi{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 14px;margin-bottom:6px}
+.pi label{flex:1;display:flex;align-items:center;gap:12px;min-width:0;cursor:pointer;padding:4px 0}
+.pi input[type=checkbox]{appearance:none;width:24px;height:24px;border:2px solid var(--ice-ink);border-radius:7px;flex:none;display:grid;place-content:center;padding:0;background:var(--surface);cursor:pointer}
+.pi input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+.pi input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pi .tx{overflow-wrap:anywhere}
+.pi.done .tx{text-decoration:line-through;color:var(--ink2)}
+.pi .ib{background:none;border:0;padding:8px;border-radius:8px;cursor:pointer;color:var(--ink2);display:grid;place-content:center}
+.pi .ib:hover{background:var(--surface2)}
+.pi .edit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--night);color:#fff;padding:10px 18px;border-radius:999px;font-size:14.5px;z-index:20;max-width:92vw}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="hero">
+  <div class="in">
+    <div class="hero-t">
+      <p class="eyebrow">Hokkaido 2027</p>
+      <h1>冬日北海道</h1>
+      <p class="hero-sub">札幌五天四夜　2027.1.3 (日) – 1.7 (四)</p>
+      <span class="count" id="count" hidden></span>
+    </div>
+    <svg class="scene" viewBox="0 0 240 150" aria-hidden="true" stroke-linejoin="round">
+      <circle cx="176" cy="40" r="22" fill="#F6D58E"/>
+      <circle cx="176" cy="40" r="34" fill="#F6D58E" fill-opacity=".15"/>
+      <polygon points="0,150 0,100 52,64 104,150" fill="#2C4A68"/>
+      <polygon points="150,150 196,84 240,116 240,150" fill="#2C4A68"/>
+      <polygon points="40,150 118,30 200,150" fill="#3B6285"/>
+      <polygon points="118,30 98,62 110,56 118,68 128,56 140,62" fill="#F3F5F6"/>
+      <path d="M0 150 Q60 124 120 140 Q180 122 240 138 V150 Z" fill="#EAF1F5"/>
+      <g fill="#F3F5F6" fill-opacity=".8"><circle cx="30" cy="30" r="2"/><circle cx="70" cy="18" r="2"/><circle cx="214" cy="14" r="2"/><circle cx="136" cy="14" r="1.6"/><circle cx="12" cy="66" r="1.6"/></g>
+    </svg>
+  </div>
+</header>
+
+<div class="stick">
+  <nav class="tabs" aria-label="手冊分頁"><div class="in" id="tabs"></div></nav>
+  <div class="days" id="dayStrip" hidden><div class="in" id="days"></div></div>
+</div>
+<main class="in">
+  <!-- 1 flights -->
+  <section class="page" id="p-flights" hidden>
+    <div class="pt-h"><p class="eb">Flights &amp; Hotel</p><h2>航班與住宿</h2><p>長榮航空去回程，加上四晚住宿。</p></div>
+    <div class="grid g2">
+      <article class="card flight">
+        <div class="flight-h"><span><b>去程</b>　2027/1/3 (日)</span><span>BR166 · 長榮航空</span></div>
+        <div class="flight-b">
+          <div class="times"><span>06:15</span><span>11:00</span></div>
+          <div class="route">
+            <div class="ap"><b>TPE</b><span>桃園 第二航廈</span></div>
+            <div class="mid" id="ico-plane1"></div>
+            <div class="ap r"><b>CTS</b><span>新千歲 第一航廈</span></div>
+          </div>
+          <div class="tags"><span class="tag am">降落後約 12:00 後搭 JR</span><span class="tag">JR 快速 Airport 到札幌站</span></div>
+        </div>
+      </article>
+      <article class="card flight">
+        <div class="flight-h"><span><b>回程</b>　2027/1/7 (四)</span><span>BR115 · 長榮航空</span></div>
+        <div class="flight-b">
+          <div class="times"><span>15:20</span><span>18:55</span></div>
+          <div class="route">
+            <div class="ap"><b>CTS</b><span>新千歲 第一航廈</span></div>
+            <div class="mid" id="ico-plane2"></div>
+            <div class="ap r"><b>TPE</b><span>桃園 第二航廈</span></div>
+          </div>
+          <div class="tags"><span class="tag am">12:45 前抵達機場報到</span><span class="tag">12:00 搭 JR 出發</span></div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sec">住宿</h3>
+    <article class="card hotel">
+      <div>
+        <p class="eb">Hotel · 4 晚</p>
+        <h3>三井花園飯店札幌</h3>
+        <p class="muted">Mitsui Garden Hotel Sapporo</p>
+        <dl class="kv">
+          <dt>房型</dt><dd>三人房</dd>
+          <dt>日期</dt><dd>2027/1/3 (日) – 1/7 (四)，4 晚</dd>
+          <dt>地址</dt><dd id="addr">〒060-0005 北海道札幌市中央區北五條西6-18-3</dd>
+          <dt>交通</dt><dd>離 JR 札幌站「西改札口」最近，步行約 4 分</dd>
+          <dt>提醒</dt><dd>抵達可能早於入住時間，可先寄放行李。</dd>
+        </dl>
+        <div class="nights" id="nights"></div>
+        <div class="tags">
+          <a class="btn pri" id="hotelMap" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟</a>
+          <button class="btn" id="copyAddr" type="button">複製地址</button>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="sec">交通與票價</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>路線</th><th>交通</th><th>車程</th><th>單程票價</th></tr></thead>
+      <tbody>
+        <tr><td>新千歲機場 ⇄ 札幌站</td><td>JR 快速 Airport</td><td>33–43 分</td><td class="num">¥1,230</td></tr>
+        <tr><td>札幌站 ⇄ 小樽</td><td>JR 函館本線 快速</td><td>34–41 分</td><td class="num">¥800</td></tr>
+        <tr><td>札幌站 → 円山公園（北海道神宮）</td><td>地鐵 南北線 → 東西線</td><td>約 15–20 分</td><td class="num">約 ¥250（預估）</td></tr>
+        <tr><td>札幌市區其他地鐵</td><td>依距離分區</td><td>—</td><td class="num">¥210 – ¥380</td></tr>
+        <tr><td>洞爺湖・登別一日團</td><td>Klook，自行集合</td><td>10 小時</td><td class="num">NT$1,650</td></tr>
+      </tbody></table></div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><p class="eb">指定席</p><p class="small">機場線指定席車廂僅限 4 號車廂，另加 ¥1,000。</p></div>
+      <div class="card"><p class="eb">IC 卡</p><p class="small">Suica / Kitaca 等可刷 JR 與地鐵。</p></div>
+      <div class="card"><p class="eb">預估車費</p><p class="small">約 ¥5,500（行程規劃時的預估）。</p></div>
+    </div>
+
+    <h3 class="sec">備案：JR 停駛時</h3>
+    <div class="steps">
+      <div><span class="eb">STEP 1</span><b>查 JR 運行情報</b><span class="small muted">前一晚與出發前各看一次。</span></div>
+      <div><span class="eb">STEP 2</span><b>改搭機場巴士</b><span class="small muted">約 ¥1,300、65–80 分，下雪天可能加倍。到站後走到飯店。</span></div>
+      <div><span class="eb">STEP 3</span><b>計程車</b><span class="small muted">定額約 ¥10,000–13,000，3 人分攤約每人 ¥3,300–4,300。</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><p class="eb">去程 · 1/3 機場 → 飯店</p><p class="small">國際線航廈 1F 巴士乘車處，搭往札幌市區方向，到札幌站前一帶下車再走到飯店。</p></div>
+      <div class="card"><p class="eb">回程 · 1/7 飯店 → 機場</p><p class="small">15:20 起飛，建議 9:00 前上車，冬天預留 1.5–2 倍時間。</p></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">票價、班次與離飯店最近的站牌，請查中央巴士、北都交通官網確認。</p>
+
+    <h3 class="sec">出發前最後確認</h3>
+    <div class="grid g2 chk">
+      <div class="card"><b>KLOOK</b><span>1/3 傍晚 17:00–21:00 留意 email，會收到 1/4 集合資訊（以 Klook 訂單頁為準）。</span></div>
+      <div class="card"><b>JR 時刻</b><span>1/3、1/5、1/7 搭乘前，再查當日時刻與票價。</span></div>
+      <div class="card"><b>雪況</b><span>搭車前一晚看 JR 北海道運行情報，鞋子準備防滑。</span></div>
+    </div>
+  </section>
+
+  <!-- 2 itinerary -->
+  <section class="page" id="p-itinerary" hidden>
+    <div id="dayPanel"></div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var MAP=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
+
+/* ---------- icons ---------- */
+var P={
+  plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+  subway:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="13.5" r=".6"/><circle cx="15" cy="13.5" r=".6"/>',
+  bus:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".7"/><circle cx="16" cy="14" r=".7"/>',
+  tour:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".7"/><circle cx="16" cy="14" r=".7"/>',
+  walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="M11.5 8.5 9.5 13l3 2.5V21M9.5 13l-3 1.5M11.5 8.5l3 2.5 3 .8M12.5 15.5 15.5 21"/>',
+  taxi:'<path d="M5 16l1.6-5.5h10.8L19 16M3 16h18v3.5H3zM7 19.5V21M17 19.5V21M9 7h6"/>',
+  route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+  wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l2-3h12"/><circle cx="16.5" cy="13.5" r="1"/>',
+  pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  bag:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
+};
+function ico(n,cls){return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||'')+'</svg>'}
+
+/* ---------- static trip data ---------- */
+var KLOOK='https://www.klook.com/zh-TW/activity/99698-lake-toya-jigokudani-one-day-tour-hokkaido/';
+var HOTEL='三井花園飯店札幌';
+var DAYS=[
+ {n:1,date:'2027-01-03',md:'1/3',dow:'日',short:'抵達',title:'抵達札幌・大通公園',lodge:true,
+  eat:{l:'機場或札幌站，先吃點輕鬆的',d:'氷雪の門 16:30 現場排隊；沒吃到改湯咖哩'},
+  alert:'<b>JR 停駛時：</b>改搭機場巴士，約 ¥1,300、65–80 分。詳見「航班住宿」頁的備案。',
+  stops:[
+   {via:[{m:'plane',t:'BR166 · 06:15 桃園 T2 起飛'}],time:'11:00',name:'新千歲機場 第一航廈',note:'降落，約 12:00 後上車。'},
+   {via:[{m:'train',t:'JR 快速 Airport · 33–43 分 · ¥1,230'}],time:'12:00 後',name:'JR 札幌站',note:'白天約每 10 分一班。出站走西改札口。'},
+   {via:[{m:'walk',t:'西改札口出站，步行約 4 分'}],time:'抵達後',name:HOTEL,note:'還沒到入住時間，先寄放行李。',links:[{t:'地圖',u:MAP(HOTEL)}]},
+   {time:'午餐',name:'先吃點東西',note:'機場或札幌站都可以，吃輕鬆一點。例如 Stellar Place 6F 的根室花丸（迴轉壽司）。'},
+   {via:[{m:'walk',t:'地下步道 Chi-Ka-Ho 步行'},{m:'subway',t:'或地鐵 1 站 · ¥210'}],time:'下午',name:'大通公園・札幌電視塔',note:'電視塔 9:00–22:00，門票 ¥1,200。逛到 16:30 再前往氷雪の門。'},
+   {time:'16:30',name:'氷雪の門（海鮮）',note:'線上預約已滿，到現場排隊候位。備案：湯咖哩，SHO-RIN すすきの店。',links:[{t:'氷雪の門 地圖',u:'https://maps.app.goo.gl/sCQ8AKK7zJqDzj1d9'},{t:'備案 SHO-RIN',u:MAP('SHO-RIN すすきの店 スープカレー')}]}
+  ]},
+ {n:2,date:'2027-01-04',md:'1/4',dow:'一',short:'Klook洞爺湖',title:'洞爺湖・昭和新山・登別地獄谷',lodge:true,
+  facts:[['費用','NT$1,650'],['全程','約 10 小時'],['導覽','中文或英文']],
+  eat:{l:'超商自備，跟團途中吃',d:'拉麵：Keyaki 本店、札幌一粒庵'},
+  stops:[
+   {time:'08:10',name:'札幌站北口團體巴士集合場',note:'提前 10 分鐘到，找 JRT 導遊旗。前一天 17:00–21:00 留意集合通知，以 Klook 訂單頁為準。',links:[{t:'Klook 旅團頁面',u:KLOOK}]},
+   {via:[{m:'tour',t:'Klook 一日團巴士'}],time:'10:00',name:'洞爺湖',dur:'停留 1 小時 20 分'},
+   {time:'12:10',name:'Lake Hill Farm',dur:'停留 20 分'},
+   {time:'13:00',name:'昭和新山',dur:'停留 1 小時',note:'有珠山纜車（山頂眺望洞爺湖與昭和新山）或昭和新山熊牧場（餵熊），二選一。'},
+   {time:'15:00',name:'登別地獄谷',dur:'停留 40 分'},
+   {time:'17:40',name:'札幌站北口巴士場',note:'抵達，結束一天行程。'},
+   {time:'晚餐',name:'拉麵',note:'Keyaki 本店、札幌一粒庵。'}
+  ]},
+ {n:3,date:'2027-01-05',md:'1/5',dow:'二',short:'小樽',title:'小樽市之旅',lodge:true,
+  facts:[['JR 單程','¥800'],['車程','34–41 分'],['IC 卡','可直接刷']],
+  eat:{l:'三角市場現煮螃蟹，先問價',d:'湯咖哩 / 壽喜燒（回札幌；湯咖哩若第一天沒吃到）'},
+  stops:[
+   {via:[{m:'train',t:'JR 函館本線 快速 · 34–41 分 · ¥800'}],time:'上午',name:'小樽站'},
+   {via:[{m:'walk',t:'就在小樽站旁'}],time:'午餐',name:'三角市場',note:'早點去最新鮮。現煮螃蟹請攤位現場煮，先問價。海鮮丼：丸味屋、鮮魚食堂かわしま、さんかく亭、滝波食堂、味処たけだ。'},
+   {time:'壽司',name:'壽司屋通',note:'小樽站與運河之間，壽司店聚集。政壽司 7 貫約 ¥3,600，魚真，其他平價店也很多。'},
+   {via:[{m:'walk',t:'步行約 8–10 分'}],time:'下午',name:'小樽運河',note:'石造倉庫與煤氣燈，傍晚點燈最美。冬天遊船休息。'},
+   {via:[{m:'walk',t:'再走約 10 分'}],time:'逛街',name:'堺町通',note:'北一硝子（9:00–18:00）、音樂盒堂、LeTAO 本店（雙層起司蛋糕，頂樓免費展望台）。'},
+   {time:'伴手禮',name:'小樽必買三家',note:'LeTAO 雙層起司蛋糕、六花亭 奶油夾心餅乾、北菓樓 泡芙與年輪蛋糕。'},
+   {via:[{m:'train',t:'JR 快速回札幌 · 34–41 分 · ¥800'}],time:'回程',name:'回到札幌'}
+  ]},
+ {n:4,date:'2027-01-06',md:'1/6',dow:'三',short:'札幌市區購物',title:'北海道神宮・札幌購物日',lodge:true,
+  facts:[['神宮開放','7:00–16:00'],['地鐵','約 ¥250（預估）']],
+  eat:{l:'海鮮 / 拉麵：Toriton 圓山店、支那麵 鋳 拉麵店',d:'燒肉；加碼夜聖代或居酒屋'},
+  guide:true,
+  stops:[
+   {time:'09:00',name:'札幌站出發',note:'搭地鐵往円山公園站。'},
+   {via:[{m:'subway',t:'南北線 1 站 → 大通換東西線 3 站 · 15–20 分 · 約 ¥250'},{m:'walk',t:'再步行約 15 分'}],time:'10:00',name:'北海道神宮',note:'札幌 1 月日落約 16:10，所以排在上午。參道有積雪，鞋子要防滑，預留拍照時間。票價為估算，進站前看票價表確認。'},
+   {time:'11:30',name:'六花亭 神宮茶屋店',note:'判官餅、現烤福餅、軟霜淇淋，點餐附熱茶。'},
+   {time:'12:30',name:'午餐',note:'Toriton 迴轉壽司圓山店，或支那麵 鋳 拉麵店。',links:[{t:'Toriton 地圖',u:'https://maps.app.goo.gl/oTPTAd7PPwPmFX347'}]},
+   {time:'14:30',name:'札幌站區購物',note:'Stellar Place → 大丸 → APIA → 東急。樓層與品牌見下方購物指南。'},
+   {time:'16:30',name:'大通・狸小路',note:'地下街、三越、PARCO、狸小路商店街。'},
+   {time:'18:30',name:'燒肉晚餐',note:'GAjA、RAZAN、焼肉徳寿、円山 JIN。加碼：夜聖代或居酒屋。'}
+  ]},
+ {n:5,date:'2027-01-07',md:'1/7',dow:'四',short:'賦歸',title:'札幌站 → 新千歲機場 → 台北',lodge:false,
+  eat:{l:'機場吃：拉麵道場、美食街',d:null},
+  alert:'<b>JR 停駛時：</b>建議 9:00 前搭機場巴士，冬天預留 1.5–2 倍時間。詳見「航班住宿」頁的備案。',
+  stops:[
+   {time:'09:00',name:'退房出發',note:'帶著行李出發，提早去機場慢慢逛。'},
+   {via:[{m:'walk',t:'步行約 4 分到西改札口'}],time:'09:30',name:'JR 札幌站',note:'準備搭 JR。'},
+   {via:[{m:'train',t:'JR 快速 Airport · 33–43 分 · ¥1,230'}],time:'10:00',name:'新千歲機場',note:'約 10:45 抵達，先在國際線航廈辦完報到、寄行李。'},
+   {time:'11:30',name:'逛機場',note:'北海道拉麵道場在國內線航廈 3 樓（安檢前），共 10 家，多數營業到 21:00，營業時間以當天為準。其他店家（如 ROYCE’ Chocolate World）當天確認。'},
+   {time:'13:00',name:'機場午餐',note:'拉麵道場、美食街。'},
+   {via:[{m:'plane',t:'BR115 · 長榮航空'}],time:'15:20',name:'起飛返台',note:'18:55 抵達桃園 第二航廈。'}
+  ]}
+];
+var GUIDE=[
+ ['Stellar Place · Center',['B1 SHIRO・BAUM・MUCHA','2F Freak’s Store','5F 靴下屋','6F 根室花丸']],
+ ['Stellar Place · East',['B1 BEAMS・UA GLR','3F URBAN RESEARCH','5F ABC-Mart Grand','6F MUJI']],
+ ['大丸百貨',['國際精品・美妝','8F 寶可夢中心','B1 伴手禮・通 APIA']],
+ ['APIA 商店街',['Center：3 Coins・靴下屋','West：餐廳為主','連通東急']],
+ ['東急百貨',['2F ABC-Mart','5F Bic Camera','7F UNIQLO・GU']],
+ ['地下街 Chi-Ka-Ho → 大通',['mont-bell 路過','往 11 號出口方向','直通大通站']],
+ ['札幌三越（12 號出口）',['1F Onitsuka Tiger','10F UNIQLO']],
+ ['PARCO（11 號出口）',['1–2F United Arrows','4F ABC-Mart','5–6F MUJI']],
+ ['Aurora Town・Pole Town',['Pole Town：靴下屋']],
+ ['狸小路 1–5 丁目',['1 丁目 古著','2 丁目 扭蛋','3 丁目 LOFT・ABC-Mart','4 丁目 唐吉訶德','5 丁目 藥妝']]
+];
+/* ---------- toast ---------- */
+var toastT;
+function toast(msg){
+  var t=$('#toast'); if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3200);
+}
+
+/* ---------- helpers ---------- */
+var TRIP0=new Date(2027,0,3),TRIP1=new Date(2027,0,7);
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function defaultDate(){var t=todayISO();return (t>='2027-01-03'&&t<='2027-01-07')?t:'2027-01-03'}
+function fmt(n,c){var sym={JPY:'¥',TWD:'NT$',USD:'US$'}[c]||(c+' ');n=Math.round(n*100)/100;return sym+n.toLocaleString('en-US',{maximumFractionDigits:2})}
+var CUR_ORDER=['JPY','TWD','USD'];
+
+/* ---------- nav / router ---------- */
+var PAGES=[['flights','航班住宿','plane'],['itinerary','每日行程','route']];
+var curDay=1;
+(function(){
+  var t=todayISO();DAYS.forEach(function(d){if(d.date===t)curDay=d.n});
+})();
+function buildTabs(){
+  $('#tabs').innerHTML=PAGES.map(function(p){return '<a href="#'+p[0]+'" data-p="'+p[0]+'">'+ico(p[2])+'<span>'+p[1]+'</span></a>'}).join('');
+}
+function route(){
+  var h=(location.hash||'#flights').slice(1);var page='flights';
+  var m=h.match(/^itinerary(?:-d([1-5]))?$/);
+  if(m){page='itinerary';if(m[1])curDay=+m[1]}
+  else if(h==='flights')page=h;
+  PAGES.forEach(function(p){$('#p-'+p[0]).hidden=p[0]!==page});
+  $$('#tabs a').forEach(function(a){if(a.dataset.p===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#dayStrip').hidden=page!=='itinerary';
+  if(page==='itinerary'){renderDays();renderDay()}
+  if(route.last!==page){var top=$('.stick').offsetTop;if(window.scrollY>top)window.scrollTo(0,top);route.last=page}
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- itinerary ---------- */
+function renderDays(){
+  $('#days').innerHTML=DAYS.map(function(d){return '<button class="dbtn" type="button" data-d="'+d.n+'" aria-current="'+(d.n===curDay)+'"><small>DAY '+d.n+'</small><span class="pt"></span><b>'+d.md+' '+d.dow+'</b><i>'+esc(d.short)+'</i></button>'}).join('');
+}
+$('#days').addEventListener('click',function(e){
+  var b=e.target.closest('.dbtn');if(!b)return;
+  curDay=+b.dataset.d;LS.set('hk27day',String(curDay));
+  history.replaceState(null,'','#itinerary-d'+curDay);
+  renderDays();renderDay();
+  var h=$('.dayhead');if(h){var y=h.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(h).scrollMarginTop)||0);window.scrollTo(0,Math.max(0,Math.min(y,window.scrollY>y?y:window.scrollY)))}
+});
+function renderDay(){
+  var d=DAYS[curDay-1];var h='';
+  h+='<div class="dayhead"><p class="eb">DAY '+d.n+' · 2027/'+d.md+' ('+d.dow+')</p><h2>'+esc(d.title)+'</h2></div>';
+  var facts=(d.facts||[]).map(function(f){return '<span class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</span>'});
+  if(d.eat){facts.push('<span class="fact"><b>午</b>'+esc(d.eat.l)+'</span>');if(d.eat.d)facts.push('<span class="fact"><b>晚</b>'+esc(d.eat.d)+'</span>')}
+  h+='<div class="facts">'+facts.join('')+'</div>';
+  if(d.alert)h+='<div class="alert">'+d.alert+'</div>';
+  h+='<ol class="tl">';
+  d.stops.forEach(function(s){
+    if(s.via&&s.via.length){
+      h+='<li class="tr"><div></div><div class="rail"><span class="vdot"></span></div><div class="vi">'+s.via.map(function(v){return '<span class="vc" data-m="'+esc(v.m)+'">'+ico(v.m)+esc(v.t)+'</span>'}).join('')+'</div></li>';
+    }
+    var wide=/[\u4e00-\u9fff]/.test(s.time)&&s.time.length>2;
+    h+='<li class="tr"><div class="tm'+(wide?' w':'')+'">'+esc(s.time)+'</div><div class="rail"><span class="dot"></span></div><div class="sc"><h3>'+esc(s.name)+(s.dur?'<span class="dur">'+esc(s.dur)+'</span>':'')+'</h3>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+
+      (s.links?'<div class="links">'+s.links.map(function(l){return '<a class="lnk" href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer">'+esc(l.t)+ico('ext').replace('class="ic "','class="ic" style="width:14px;height:14px" ')+'</a>'}).join('')+'</div>':'')+'</div></li>';
+  });
+  h+='</ol>';
+  if(d.lodge){h+='<div class="lodge"><div><span>今晚住宿</span><br><b>'+HOTEL+'</b></div><a class="lnk" href="'+esc(MAP(HOTEL))+'" target="_blank" rel="noopener noreferrer">地圖</a></div>'}
+  else{h+='<div class="lodge"><div><span>住宿</span><br><b>當天退房，搭 BR115 返台</b></div></div>'}
+  if(d.guide){
+    h+='<details class="gd"><summary>購物指南：樓層與品牌</summary><div class="gd-b">'+GUIDE.map(function(g){return '<div><h4>'+esc(g[0])+'</h4><div class="chips">'+g[1].map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join('')+'</div></div>'}).join('')+'</div></details>';
+  }
+  $('#dayPanel').innerHTML=h;
+}
+/* ---------- flights page ---------- */
+function initFlights(){
+  $('#ico-plane1').innerHTML=ico('plane').replace('class="ic "','class="ic" style="width:26px;height:26px;transform:rotate(45deg)" ');
+  $('#ico-plane2').innerHTML=ico('plane').replace('class="ic "','class="ic" style="width:26px;height:26px;transform:rotate(45deg)" ');
+  $('#hotelMap').href=MAP(HOTEL);
+  $('#nights').innerHTML=DAYS.slice(0,4).map(function(d){return '<span class="night"><b>'+d.md+' ('+d.dow+')</b>入住</span>'}).join('')+'<span class="night"><b>1/7 (四)</b>退房</span>';
+  $('#copyAddr').addEventListener('click',function(){
+    var txt=$('#addr').textContent;
+    var done=function(){toast('已複製地址')};
+    var fb=function(){var r=document.createRange();r.selectNodeContents($('#addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('已選取地址，請手動複製')};
+    try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}
+  });
+}
+/* ---------- boot ---------- */
+function countdown(){
+  var t0=new Date();t0=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+  var el=$('#count');var d=Math.round((TRIP0-t0)/864e5);
+  if(d>0){el.textContent='距離出發還有 '+d+' 天';el.hidden=false}
+  else if(t0<=TRIP1){el.textContent='旅程第 '+(1-d)+' 天';el.hidden=false}
+}
+buildTabs();initFlights();countdown();
+route();
+})();
+</script>
+</body></html>
