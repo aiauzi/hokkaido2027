@@ -168,6 +168,21 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .lodge b{font-family:var(--f-d);font-size:18px}
 .lodge span{color:var(--night-dim);font-size:14px}
 .lodge a{color:var(--amber)}
+.shop-b{padding:0 14px 14px}
+.shopcard{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.shop-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.shopmap{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+.shopmap .sm-bg{fill:var(--surface2)}
+.shopmap .sm-t{fill:#fff;font-weight:700}
+.shopmap .sm-s{fill:#fff;font-size:11.5px;opacity:.92}
+.shopmap .sm-n{fill:#12202E;font-size:12px;font-weight:700}
+.shopmap .sm-lab{fill:var(--ink)}
+.shopmap .sm-street{fill:var(--surface);stroke:var(--line);stroke-width:2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .shopmap .sm-tw{stroke:#EAF0F4}}
+.shoplist{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.shopitem{border:1px solid var(--line);border-left-width:6px;border-radius:10px;padding:10px 12px;background:var(--bg)}
+.shopitem h4{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.shopitem .num{display:inline-flex;min-width:22px;height:22px;padding:0 6px;border-radius:999px;color:#fff;font-size:12px;align-items:center;justify-content:center;flex:none}
 details.gd{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 details.gd summary{cursor:pointer;padding:13px 18px;font-weight:700;list-style:none}
 details.gd summary::after{content:"＋";float:right;color:var(--ice-ink)}
@@ -449,18 +464,79 @@ var DAYS=[
    {via:[{m:'plane',t:'BR115 · 長榮航空'}],time:'15:20',name:'起飛返台',note:'18:55 抵達桃園 第二航廈。'}
   ]}
 ];
-var GUIDE=[
- ['Stellar Place · Center',['B1 SHIRO・BAUM・MUCHA','2F Freak’s Store','5F 靴下屋','6F 根室花丸']],
- ['Stellar Place · East',['B1 BEAMS・UA GLR','3F URBAN RESEARCH','5F ABC-Mart Grand','6F MUJI']],
- ['大丸百貨',['國際精品・美妝','8F 寶可夢中心','B1 伴手禮・通 APIA']],
- ['APIA 商店街',['Center：3 Coins・靴下屋','West：餐廳為主','連通東急']],
- ['東急百貨',['2F ABC-Mart','5F Bic Camera','7F UNIQLO・GU']],
- ['地下街 Chi-Ka-Ho → 大通',['mont-bell 路過','往 11 號出口方向','直通大通站']],
- ['札幌三越（12 號出口）',['1F Onitsuka Tiger','10F UNIQLO']],
- ['PARCO（11 號出口）',['1–2F United Arrows','4F ABC-Mart','5–6F MUJI']],
- ['Aurora Town・Pole Town',['Pole Town：靴下屋']],
- ['狸小路 1–5 丁目',['1 丁目 古著','2 丁目 扭蛋','3 丁目 LOFT・ABC-Mart','4 丁目 唐吉訶德','5 丁目 藥妝']]
+/* ---------- shopping maps (Day 4) ---------- */
+var SHOP=[
+ {t:'札幌車站區',sub:'下午 · Stellar Place → 大丸 → APIA → 東急',vb:[360,372],
+  blocks:[
+   {x:105,y:8,w:150,h:36,c:'#12202E',n:'JR 札幌站',nf:14},
+   {x:24,y:58,w:152,h:64,c:'#4F5D8C',num:1,n:'Stellar Place',s:'Center'},
+   {x:184,y:58,w:152,h:64,c:'#6A6FB0',num:2,n:'Stellar Place',s:'East'},
+   {x:24,y:134,w:84,h:174,c:'#3F7A5E',num:3,n:'大丸',s:'百貨'},
+   {x:116,y:134,w:132,h:62,c:'#6B5B8E',num:4,n:'APIA',s:'Center'},
+   {x:116,y:208,w:72,h:100,c:'#9A5C74',num:5,n:'APIA',s:'West'},
+   {x:196,y:208,w:140,h:100,c:'#3F7088',num:6,n:'東急百貨'},
+   {x:105,y:324,w:150,h:34,c:'#12202E',n:'地鐵札幌站',nf:13}
+  ],
+  cards:[
+   {num:'1',n:'Stellar Place · Center',c:'#4F5D8C',chips:['B1 SHIRO・BAUM・MUCHA','2F Freak’s Store','5F 靴下屋','6F 根室花丸']},
+   {num:'2',n:'Stellar Place · East',c:'#6A6FB0',chips:['B1 BEAMS・UA GLR','3F URBAN RESEARCH','5F ABC-Mart Grand','6F MUJI']},
+   {num:'3',n:'大丸百貨',c:'#3F7A5E',chips:['國際精品・美妝','8F 寶可夢中心','B1 伴手禮・通 APIA']},
+   {num:'4・5',n:'APIA 商店街',c:'#6B5B8E',chips:['Center：3 Coins・靴下屋','West：餐廳為主','連通東急']},
+   {num:'6',n:'東急百貨',c:'#3F7088',chips:['2F ABC-Mart','5F Bic Camera','7F UNIQLO・GU']}
+  ]},
+ {t:'札幌站 → 大通 → 狸小路',sub:'傍晚 · 地下街一路走到狸小路',vb:[360,470],
+  blocks:[
+   {x:20,y:8,w:100,h:34,c:'#12202E',n:'札幌站',nf:14},
+   {x:20,y:46,w:100,h:84,c:'#3F7A5E',num:1,n:'Chi-Ka-Ho',s:'地下街'},
+   {x:20,y:134,w:100,h:34,c:'#12202E',n:'大通站',nf:14},
+   {x:124,y:134,w:216,h:34,c:'#5B4BA8',num:2,n:'Aurora Town 地下街',nf:13},
+   {x:20,y:172,w:100,h:84,c:'#B0574F',num:2,n:'Pole Town',s:'地下街'},
+   {x:20,y:260,w:100,h:34,c:'#12202E',n:'すすきの站',nf:13},
+   {x:124,y:172,w:104,h:84,c:'#3F7088',num:3,n:'札幌三越',s:'12 號出口'},
+   {x:236,y:172,w:104,h:84,c:'#7A5A7A',num:4,n:'PARCO',s:'11 號出口'}
+  ],
+  tower:{x:252,y:30},
+  street:{x:10,y:306,w:340,h:152,label:'狸小路商店街',num:5,items:[['1','古著'],['2','扭蛋'],['3','LOFT'],['4','唐吉訶德'],['5','藥妝']]},
+  cards:[
+   {num:'1',n:'地下街 Chi-Ka-Ho → 大通',c:'#3F7A5E',chips:['mont-bell 路過','往 11 號出口方向','直通大通站']},
+   {num:'2',n:'Aurora Town・Pole Town',c:'#5B4BA8',chips:['Pole Town：靴下屋']},
+   {num:'3',n:'札幌三越（12 號出口）',c:'#3F7088',chips:['1F Onitsuka Tiger','10F UNIQLO']},
+   {num:'4',n:'PARCO（11 號出口）',c:'#7A5A7A',chips:['1–2F United Arrows','4F ABC-Mart','5–6F MUJI']},
+   {num:'5',n:'狸小路 1–5 丁目',c:'#12202E',chips:['1 丁目 古著','2 丁目 扭蛋','3 丁目 LOFT・ABC-Mart','4 丁目 唐吉訶德','5 丁目 藥妝']}
+  ]}
 ];
+function shopSvg(m){
+  var o='<svg class="shopmap" viewBox="0 0 '+m.vb[0]+' '+m.vb[1]+'" role="img" aria-label="'+esc(m.t)+'購物位置圖" xmlns="http://www.w3.org/2000/svg">';
+  o+='<rect x="0" y="0" width="'+m.vb[0]+'" height="'+m.vb[1]+'" rx="16" class="sm-bg"/>';
+  m.blocks.forEach(function(b){
+    o+='<rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="10" fill="'+b.c+'"/>';
+    var cx=b.x+b.w/2,hasS=!!b.s,ty=b.y+b.h/2+(hasS?-2:5);
+    o+='<text x="'+cx+'" y="'+(b.num&&!hasS?ty:ty)+'" text-anchor="middle" class="sm-t" font-size="'+(b.nf||(b.w<100?13:15))+'">'+esc(b.n)+'</text>';
+    if(hasS)o+='<text x="'+cx+'" y="'+(ty+17)+'" text-anchor="middle" class="sm-s">'+esc(b.s)+'</text>';
+    if(b.num)o+='<circle cx="'+(b.x+13)+'" cy="'+(b.y+13)+'" r="10" fill="#E2A84B"/><text x="'+(b.x+13)+'" y="'+(b.y+17.5)+'" text-anchor="middle" class="sm-n">'+b.num+'</text>';
+  });
+  if(m.tower){var t=m.tower;
+    o+='<g stroke="#12202E" stroke-width="3" fill="none" stroke-linejoin="round" class="sm-tw"><path d="M'+(t.x-16)+' '+(t.y+90)+' L'+(t.x-7)+' '+(t.y+36)+' M'+(t.x+16)+' '+(t.y+90)+' L'+(t.x+7)+' '+(t.y+36)+'"/><path d="M'+(t.x-12)+' '+(t.y+72)+' H'+(t.x+12)+' M'+(t.x-9.5)+' '+(t.y+54)+' H'+(t.x+9.5)+'"/><rect x="'+(t.x-14)+'" y="'+(t.y+26)+'" width="28" height="12" rx="3" fill="#E2A84B"/><path d="M'+t.x+' '+(t.y+26)+' V'+(t.y+6)+'"/></g>';
+    o+='<text x="'+(t.x+30)+'" y="'+(t.y+66)+'" class="sm-lab" font-size="12">電視塔</text>';}
+  if(m.street){var st=m.street;
+    o+='<rect x="'+st.x+'" y="'+st.y+'" width="'+st.w+'" height="'+st.h+'" rx="14" class="sm-street"/>';
+    o+='<circle cx="'+(st.x+20)+'" cy="'+(st.y+22)+'" r="10" fill="#E2A84B"/><text x="'+(st.x+20)+'" y="'+(st.y+26.5)+'" text-anchor="middle" class="sm-n">'+st.num+'</text>';
+    o+='<text x="'+(st.x+38)+'" y="'+(st.y+27)+'" class="sm-lab" font-size="15" font-weight="700">'+esc(st.label)+'</text>';
+    st.items.forEach(function(it,k){var bx=st.x+10+k*66;
+      o+='<rect x="'+bx+'" y="'+(st.y+44)+'" width="60" height="96" rx="10" fill="#12202E"/>';
+      o+='<text x="'+(bx+30)+'" y="'+(st.y+84)+'" text-anchor="middle" class="sm-t" font-size="28" font-family="var(--f-d)">'+it[0]+'</text>';
+      o+='<text x="'+(bx+30)+'" y="'+(st.y+104)+'" text-anchor="middle" class="sm-s">丁目</text>';
+      o+='<text x="'+(bx+30)+'" y="'+(st.y+126)+'" text-anchor="middle" class="sm-s" fill="#E2A84B">'+esc(it[1])+'</text>';});
+  }
+  return o+'</svg>';
+}
+function shopHtml(){
+  return '<details class="gd shop"><summary>購物指南：位置圖與樓層</summary><div class="shop-b"><p class="small muted">圖上的數字對應下方各區的樓層與品牌。示意圖，距離與方位不依比例。</p>'+
+  SHOP.map(function(m){
+    return '<div class="shopcard"><div class="shop-h"><b>'+esc(m.t)+'</b><span class="small muted">'+esc(m.sub)+'</span></div>'+shopSvg(m)+
+    '<div class="shoplist">'+m.cards.map(function(c){return '<div class="shopitem" style="border-left-color:'+c.c+'"><h4><span class="num" style="background:'+c.c+'">'+esc(c.num)+'</span>'+esc(c.n)+'</h4><div class="chips">'+c.chips.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</div></div>'}).join('')+'</div></div>';
+  }).join('')+'</div></details>';
+}
 /* ---------- toast ---------- */
 var toastT;
 function toast(msg){
@@ -528,7 +604,7 @@ function renderDay(){
   if(d.lodge){h+='<div class="lodge"><div><span>今晚住宿</span><br><b>'+HOTEL+'</b></div><a class="lnk" href="'+esc(MAP(HOTEL))+'" target="_blank" rel="noopener noreferrer">地圖</a></div>'}
   else{h+='<div class="lodge"><div><span>住宿</span><br><b>當天退房，搭 BR115 返台</b></div></div>'}
   if(d.guide){
-    h+='<details class="gd"><summary>購物指南：樓層與品牌</summary><div class="gd-b">'+GUIDE.map(function(g){return '<div><h4>'+esc(g[0])+'</h4><div class="chips">'+g[1].map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join('')+'</div></div>'}).join('')+'</div></details>';
+    h+=shopHtml();
   }
   $('#dayPanel').innerHTML=h;
 }
