@@ -90,6 +90,8 @@ h3.sec{font-family:var(--f-d);font-size:21px;margin:36px 0 14px}
 .btn.pri:hover{filter:brightness(.96)}
 .btn.sm{padding:5px 10px;font-size:14px}
 .btn.dng{color:var(--danger);border-color:var(--danger)}
+.lnk.fl{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 12px 2px 9px;text-decoration:none;color:var(--ink)}
+.lnk.fl .ic{color:var(--amber-ink)}
 .lnk{display:inline-flex;align-items:center;gap:4px;font-weight:500;font-size:14.5px}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field>span{font-size:13px;color:var(--ink2);font-weight:500}
@@ -455,7 +457,7 @@ var DAYS=[
    {via:[{m:'plane',t:'BR166 · 06:15 桃園 T2 起飛'}],time:'11:00',name:'新千歲機場 第一航廈',note:'降落，約 12:00 後上車。'},
    {via:[{m:'train',t:'JR 快速 Airport · 33–43 分 · ¥1,230'}],time:'12:00 後',name:'JR 札幌站',note:'白天約每 10 分一班。出站走西改札口。'},
    {via:[{m:'walk',t:'西改札口出站，步行約 4 分'}],time:'抵達後',name:HOTEL,note:'還沒到入住時間，先寄放行李。',links:[{t:'地圖',u:MAP(HOTEL)}]},
-   {time:'午餐',name:'先吃點東西',note:'機場或札幌站都可以，吃輕鬆一點。例如 Stellar Place 6F 的根室花丸（迴轉壽司）。'},
+   {time:'午餐',name:'先吃點東西',note:'機場或札幌站都可以，吃輕鬆一點。',links:[{station:'札幌站',t:'美食地圖：札幌車站'}]},
    {via:[{m:'walk',t:'地下步道 Chi-Ka-Ho 步行'},{m:'subway',t:'或地鐵 1 站 · ¥210'}],time:'下午',name:'大通公園・札幌電視塔',note:'電視塔 9:00–22:00，門票 ¥1,200。逛到 16:30 再前往氷雪の門。'},
    {time:'16:30',name:'氷雪の門（海鮮）',note:'線上預約已滿，到現場排隊候位。備案：湯咖哩，SHO-RIN すすきの店。',links:[{t:'氷雪の門 地圖',u:'https://maps.app.goo.gl/sCQ8AKK7zJqDzj1d9'},{t:'備案 SHO-RIN',u:MAP('SHO-RIN すすきの店 スープカレー')}]}
   ]},
@@ -469,19 +471,19 @@ var DAYS=[
    {time:'13:00',name:'昭和新山',dur:'停留 1 小時',note:'有珠山纜車（山頂眺望洞爺湖與昭和新山）或昭和新山熊牧場（餵熊），二選一。'},
    {time:'15:00',name:'登別地獄谷',dur:'停留 40 分'},
    {time:'17:40',name:'札幌站北口巴士場',note:'抵達，結束一天行程。'},
-   {time:'晚餐',name:'拉麵',note:'Keyaki 本店、札幌一粒庵。'}
+   {time:'晚餐',name:'拉麵',note:'Keyaki 本店、札幌一粒庵。',links:[{shop:'Keyaki',t:'Keyaki 地圖'},{shop:'拉麵 札幌一粒庵',t:'札幌一粒庵 地圖'}]}
   ]},
  {n:3,date:'2027-01-05',md:'1/5',dow:'二',short:'小樽',title:'小樽市之旅',lodge:true,
   facts:[['JR 單程','¥800'],['車程','34–41 分'],['IC 卡','可直接刷']],
   eat:{l:'三角市場現煮螃蟹，先問價',d:'湯咖哩 / 壽喜燒（回札幌；湯咖哩若第一天沒吃到）'},
   stops:[
    {via:[{m:'train',t:'JR 函館本線 快速 · 34–41 分 · ¥800'}],time:'上午',name:'小樽站'},
-   {via:[{m:'walk',t:'就在小樽站旁'}],time:'午餐',name:'三角市場',note:'早點去最新鮮。現煮螃蟹請攤位現場煮，先問價。海鮮丼：丸味屋、鮮魚食堂かわしま、さんかく亭、滝波食堂、味処たけだ。'},
-   {time:'壽司',name:'壽司屋通',note:'小樽站與運河之間，壽司店聚集。政壽司 7 貫約 ¥3,600，魚真，其他平價店也很多。'},
+   {via:[{m:'walk',t:'就在小樽站旁'}],time:'午餐',name:'三角市場',note:'早點去最新鮮。現煮螃蟹請攤位現場煮，先問價。',links:[{shop:'Marumiya',t:'丸味屋 地圖'},{shop:'Fresh Fish Diner KAWASHIMA',t:'かわしま 地圖'},{shop:'Sankaku-tei',t:'さんかく亭 地圖'},{shop:'Takinami Donburi Restaurant — Donburi of Otaru North',t:'滝波食堂 地圖'},{shop:'Ajidokoro Takeda（kaisen)',t:'味処たけだ 地圖'}]},
    {via:[{m:'walk',t:'步行約 8–10 分'}],time:'下午',name:'小樽運河',note:'石造倉庫與煤氣燈，傍晚點燈最美。冬天遊船休息。'},
-   {via:[{m:'walk',t:'再走約 10 分'}],time:'逛街',name:'堺町通',note:'北一硝子（9:00–18:00）、音樂盒堂、LeTAO 本店（雙層起司蛋糕，頂樓免費展望台）。'},
+   {via:[{m:'walk',t:'再走約 10 分'}],time:'逛街',name:'堺町通',note:'音樂盒堂、LeTAO 本店（雙層起司蛋糕，頂樓免費展望台）。'},
    {time:'伴手禮',name:'小樽必買三家',note:'LeTAO 雙層起司蛋糕、六花亭 奶油夾心餅乾、北菓樓 泡芙與年輪蛋糕。'},
-   {via:[{m:'train',t:'JR 快速回札幌 · 34–41 分 · ¥800'}],time:'回程',name:'回到札幌'}
+   {via:[{m:'train',t:'JR 快速回札幌 · 34–41 分 · ¥800'}],time:'回程',name:'回到札幌'},
+   {time:'晚餐',name:'湯咖哩或壽喜燒',note:'回札幌後吃。湯咖哩若第一天沒吃到，可以在這天補上。到美食地圖篩選：',links:[{food:'湯咖哩',t:'美食地圖：湯咖哩'},{food:'火鍋',t:'美食地圖：火鍋（壽喜燒）'}]}
   ]},
  {n:4,date:'2027-01-06',md:'1/6',dow:'三',short:'札幌市區購物',title:'北海道神宮・札幌購物日',lodge:true,
   facts:[['神宮開放','7:00–16:00'],['地鐵','約 ¥250（預估）']],
@@ -491,10 +493,10 @@ var DAYS=[
    {time:'09:00',name:'札幌站出發',note:'搭地鐵往円山公園站。'},
    {via:[{m:'subway',t:'南北線 1 站 → 大通換東西線 3 站 · 15–20 分 · 約 ¥250'},{m:'walk',t:'再步行約 15 分'}],time:'10:00',name:'北海道神宮',note:'札幌 1 月日落約 16:10，所以排在上午。參道有積雪，鞋子要防滑，預留拍照時間。票價為估算，進站前看票價表確認。'},
    {time:'11:30',name:'六花亭 神宮茶屋店',note:'判官餅、現烤福餅、軟霜淇淋，點餐附熱茶。'},
-   {time:'12:30',name:'午餐',note:'Toriton 迴轉壽司圓山店，或支那麵 鋳 拉麵店。',links:[{t:'Toriton 地圖',u:'https://maps.app.goo.gl/oTPTAd7PPwPmFX347'}]},
+   {time:'12:30',name:'午餐',note:'Toriton 迴轉壽司圓山店，或支那麵 鋳 拉麵店。',links:[{t:'Toriton 地圖',u:'https://maps.app.goo.gl/oTPTAd7PPwPmFX347'},{shop:'支那麵 鋳',t:'支那麵 鋳 地圖'}]},
    {time:'14:30',name:'札幌站區購物',note:'Stellar Place → 大丸 → APIA → 東急。樓層與品牌見下方購物指南。'},
    {time:'16:30',name:'大通・狸小路',note:'地下街、三越、PARCO、狸小路商店街。'},
-   {time:'18:30',name:'燒肉晚餐',note:'GAjA、RAZAN、焼肉徳寿、円山 JIN。加碼：夜聖代或居酒屋。'}
+   {time:'18:30',name:'燒肉晚餐',links:[{food:'燒肉',t:'美食地圖：燒肉'}]}
   ]},
  {n:5,date:'2027-01-07',md:'1/7',dow:'四',short:'賦歸',title:'札幌站 → 新千歲機場 → 台北',lodge:false,
   eat:{l:'機場吃：拉麵道場、美食街',d:null},
@@ -637,11 +639,20 @@ var curDay=1;
 function buildTabs(){
   $('#tabs').innerHTML=PAGES.map(function(p){return '<a href="#'+p[0]+'" data-p="'+p[0]+'">'+ico(p[2])+'<span>'+p[1]+'</span></a>'}).join('');
 }
+function shopUrl(n){var f=FOOD.filter(function(x){return x.n===n})[0];return f?f.u:''}
+function linkHtml(l){
+  var sm=' style="width:14px;height:14px" ';
+  if(l.station)return '<a class="lnk fl" href="#food-'+encodeURIComponent('@'+l.station)+'">'+ico('pin').replace('class="ic "','class="ic"'+sm)+esc(l.t)+'</a>';
+  if(l.food)return '<a class="lnk fl" href="#food-'+encodeURIComponent(l.food)+'">'+ico('pin').replace('class="ic "','class="ic"'+sm)+esc(l.t||('美食地圖：'+l.food))+'</a>';
+  var u=l.shop?shopUrl(l.shop):l.u;if(!u)return '';
+  return '<a class="lnk" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(l.t)+ico('ext').replace('class="ic "','class="ic"'+sm)+'</a>';
+}
 function route(){
   var h=(location.hash||'#flights').slice(1);var page='flights';
   var m=h.match(/^itinerary(?:-d([1-5]))?$/);
   if(m){page='itinerary';if(m[1])curDay=+m[1]}
-  else if(h==='flights'||h==='food')page=h;
+  else if(h==='flights')page=h;
+  else{var fm=decodeURIComponent(h).match(/^food(?:-(.+))?$/);if(fm){page='food';if(fm[1]){if(fm[1].charAt(0)==='@'){foodStn=fm[1].slice(1);foodCat='全部'}else{foodCat=FCATS.indexOf(fm[1])>=0?fm[1]:'全部';foodStn='全部'}}}}
   PAGES.forEach(function(p){$('#p-'+p[0]).hidden=p[0]!==page});
   $$('#tabs a').forEach(function(a){if(a.dataset.p===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#dayStrip').hidden=page!=='itinerary';
@@ -676,7 +687,7 @@ function renderDay(){
     }
     var wide=/[\u4e00-\u9fff]/.test(s.time)&&s.time.length>2;
     h+='<li class="tr"><div class="tm'+(wide?' w':'')+'">'+esc(s.time)+'</div><div class="rail"><span class="dot"></span></div><div class="sc"><h3>'+esc(s.name)+(s.dur?'<span class="dur">'+esc(s.dur)+'</span>':'')+'</h3>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+
-      (s.links?'<div class="links">'+s.links.map(function(l){return '<a class="lnk" href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer">'+esc(l.t)+ico('ext').replace('class="ic "','class="ic" style="width:14px;height:14px" ')+'</a>'}).join('')+'</div>':'')+'</div></li>';
+      (s.links?'<div class="links">'+s.links.map(linkHtml).join('')+'</div>':'')+'</div></li>';
   });
   h+='</ol>';
   if(d.lodge){h+='<div class="lodge"><div><span>今晚住宿</span><br><b>'+HOTEL+'</b></div><a class="lnk" href="'+esc(MAP(HOTEL))+'" target="_blank" rel="noopener noreferrer">地圖</a></div>'}
