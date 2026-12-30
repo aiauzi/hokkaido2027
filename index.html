@@ -42,30 +42,32 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* hero */
 .hero{background:var(--night);color:var(--night-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px;overflow:hidden}
-.hero .in{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.hero-meta{margin-top:6px}
+.hero-date{color:var(--night-ink);font-weight:600;margin-top:2px;white-space:nowrap;font-size:clamp(15px,4.4vw,18px)}
 .hero-t{min-width:0}
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700}
-.hero h1{font-family:var(--f-d);font-size:clamp(34px,8vw,52px);line-height:1.15;margin-top:6px}
+.hero h1{font-family:var(--f-d);font-size:clamp(32px,8vw,52px);line-height:1.15;margin-top:6px;white-space:nowrap}
 .hero-sub{color:var(--night-dim);margin-top:8px}
 .count{display:inline-block;margin-top:14px;background:var(--amber);color:#12202E;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
-.hero svg.scene{width:min(34vw,230px);height:auto;flex:none}
+.hero svg.scene{width:min(38vw,230px);height:auto;flex:none;margin-bottom:-4px}
 
 /* sticky nav */
 .stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 .tabs{background:var(--night)}
-.tabs .in{display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs .in{display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px 9px;color:var(--night-dim);text-decoration:none;font-size:14px;font-weight:500;border-bottom:3px solid transparent;min-width:0;white-space:nowrap}
 .tabs a[aria-current="page"]{color:#fff;border-bottom-color:var(--amber);font-weight:700}
 @media (min-width:640px){.tabs a{flex-direction:row;justify-content:center;gap:8px;font-size:16px;padding:13px 4px 11px}}
 .days{background:var(--surface);border-bottom:1px solid var(--line)}
 .days .in{display:grid;grid-template-columns:repeat(5,1fr)}
 .dbtn{background:none;border:0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;cursor:pointer;color:var(--ink2);min-width:0}
-.dbtn::before{content:"";position:absolute;top:13px;left:0;right:0;height:2px;background:var(--line)}
+.dbtn::before{content:"";position:absolute;top:37px;left:0;right:0;height:2px;background:var(--line)}
 .dbtn:first-child::before{left:50%}
 .dbtn:last-child::before{right:50%}
 .dbtn .pt{width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--ice-ink);position:relative}
 .dbtn[aria-current="true"] .pt{background:var(--amber);border-color:var(--amber);transform:scale(1.35)}
-.dbtn small{font-size:12px;letter-spacing:.08em;margin-top:3px}
+.dbtn small{font-size:12.5px;letter-spacing:.04em;margin-top:3px}
 .dbtn b{font-size:15px;color:var(--ink)}
 .dbtn i{font-style:normal;font-size:12.5px;display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (min-width:640px){.dbtn i{display:block}}
@@ -199,6 +201,9 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .shopitem .num{display:inline-flex;min-width:22px;height:22px;padding:0 6px;border-radius:999px;color:#fff;font-size:12px;align-items:center;justify-content:center;flex:none}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .fbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ice-soft);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg .fbtn{border:0;background:transparent;border-radius:10px;padding:11px 6px;font-size:15px;font-weight:600;color:var(--ink2)}
+.seg .fbtn[aria-pressed="true"]{background:var(--amber);color:#12202E;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .fbtn small{opacity:.65;margin-left:4px;font-size:12px}
 .fbtn[aria-pressed="true"]{background:var(--night);border-color:var(--night);color:var(--night-ink)}
 .food{display:flex;flex-direction:column;gap:3px}
@@ -208,6 +213,18 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .food .hrs{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:14px}
 .food .hrs b{display:block;font-size:12px;color:var(--amber-ink);letter-spacing:.06em;margin-bottom:1px}
 .food .links{margin-top:8px}
+.food .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.food .stp{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;background:var(--ice-ink);color:var(--bg);border-radius:999px;padding:2px 10px;text-align:left;flex-shrink:1;min-width:0;line-height:1.4}
+.food .stp .ic{flex:none}
+.food .nm{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.food .nm .ic{margin-left:4px;vertical-align:-1px;opacity:.6}
+.food .nrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.food .nrow .sec{flex:none;font-size:12px;padding:1px 8px;white-space:nowrap;margin-top:1px}
+.food .hr2{margin-top:4px;font-size:13.5px;line-height:1.5}
+.food .hr2 b{font-size:12px;color:var(--amber-ink);letter-spacing:.04em;margin-right:6px}
+.sec{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--bg)}
+.sec.bf{background:var(--ok);border-color:var(--ok);color:#fff}
+.sec.af{background:var(--night);border-color:var(--night);color:var(--night-ink)}
 .food .stn{margin-top:4px;padding-top:0;border-top:0}
 .fdet{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
 .fdet summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;font-size:14.5px}
@@ -291,22 +308,38 @@ details.gd[open] summary::after{content:"－"}
 
 <header class="hero">
   <div class="in">
-    <div class="hero-t">
-      <p class="eyebrow">Hokkaido 2027</p>
-      <h1>冬日北海道</h1>
-      <p class="hero-sub">札幌五天四夜　2027.1.3 (日) – 1.7 (四)</p>
+    <div class="hero-top">
+      <div class="hero-t">
+        <p class="eyebrow">Hokkaido 2027</p>
+        <h1>冬日北海道</h1>
+      </div>
+      <svg class="scene" viewBox="0 0 240 150" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="206" cy="28" r="15" fill="#F6D58E"/>
+        <circle cx="206" cy="28" r="25" fill="#F6D58E" fill-opacity=".15"/>
+        <g fill="#F3F5F6" fill-opacity=".8"><circle cx="24" cy="26" r="2"/><circle cx="66" cy="12" r="2"/><circle cx="150" cy="14" r="1.6"/><circle cx="12" cy="64" r="1.6"/><circle cx="232" cy="70" r="1.6"/></g>
+        <g fill="none" stroke="#C8402B" stroke-width="7">
+          <path d="M84 98 L56 100 L42 124"/><path d="M88 108 L62 120 L54 142"/><path d="M96 116 L78 134 L74 148"/>
+          <path d="M156 98 L184 100 L198 124"/><path d="M152 108 L178 120 L186 142"/><path d="M144 116 L162 134 L166 148"/>
+          <path d="M90 78 L66 62 L58 50"/><path d="M150 78 L174 62 L182 50"/>
+        </g>
+        <g fill="#E2563B">
+          <circle cx="54" cy="40" r="16"/><circle cx="186" cy="40" r="16"/>
+          <ellipse cx="120" cy="96" rx="46" ry="32"/>
+        </g>
+        <polygon points="54,40 40,22 66,24" fill="#0A141D"/><polygon points="186,40 174,24 200,22" fill="#0A141D"/>
+        <ellipse cx="120" cy="92" rx="34" ry="22" fill="#EF7A5E" fill-opacity=".55"/>
+        <path d="M104 94 Q120 104 136 94" fill="none" stroke="#C8402B" stroke-width="3"/>
+        <g stroke="#E2563B" stroke-width="4" fill="none"><path d="M108 70 L106 58"/><path d="M132 70 L134 58"/></g>
+        <circle cx="106" cy="55" r="6" fill="#F3F5F6"/><circle cx="134" cy="55" r="6" fill="#F3F5F6"/>
+        <circle cx="107" cy="55" r="3" fill="#12202E"/><circle cx="133" cy="55" r="3" fill="#12202E"/>
+        <path d="M0 150 Q60 134 120 146 Q180 132 240 144 V150 Z" fill="#EAF1F5"/>
+      </svg>
+    </div>
+    <div class="hero-meta">
+      <p class="hero-sub">札幌五天四夜</p>
+      <p class="hero-date">2027/1/3(日) - 2027/1/7(四)</p>
       <span class="count" id="count" hidden></span>
     </div>
-    <svg class="scene" viewBox="0 0 240 150" aria-hidden="true" stroke-linejoin="round">
-      <circle cx="176" cy="40" r="22" fill="#F6D58E"/>
-      <circle cx="176" cy="40" r="34" fill="#F6D58E" fill-opacity=".15"/>
-      <polygon points="0,150 0,100 52,64 104,150" fill="#2C4A68"/>
-      <polygon points="150,150 196,84 240,116 240,150" fill="#2C4A68"/>
-      <polygon points="40,150 118,30 200,150" fill="#3B6285"/>
-      <polygon points="118,30 98,62 110,56 118,68 128,56 140,62" fill="#F3F5F6"/>
-      <path d="M0 150 Q60 124 120 140 Q180 122 240 138 V150 Z" fill="#EAF1F5"/>
-      <g fill="#F3F5F6" fill-opacity=".8"><circle cx="30" cy="30" r="2"/><circle cx="70" cy="18" r="2"/><circle cx="214" cy="14" r="2"/><circle cx="136" cy="14" r="1.6"/><circle cx="12" cy="66" r="1.6"/></g>
-    </svg>
   </div>
 </header>
 
@@ -408,11 +441,23 @@ details.gd[open] summary::after{content:"－"}
     <div id="dayPanel"></div>
   </section>
 
+  <!-- 4 shop -->
+  <section class="page" id="p-shop" hidden>
+    <div class="pt-h"><p class="eb">Shopping guide</p><h2>購物指南</h2><p>第四天（1/6）逛街用。圖上的數字對應下方各區的樓層與品牌，示意圖，距離與方位不依比例。</p></div>
+    <div class="seg" id="shopBtns" role="group" aria-label="購物區域"></div>
+    <div id="shopBody"></div>
+  </section>
+
   <!-- 3 food -->
   <section class="page" id="p-food" hidden>
-    <div class="pt-h"><p class="eb">Food map</p><h2>美食地圖</h2><p>可以用「料理」和「最近車站」兩排標籤一起篩選。營業時間以店家當天公告為準，出發前請再確認。</p></div>
+    <div class="pt-h"><p class="eb">Food map</p><h2>美食地圖</h2><p>分成「市區・小樽」和「新千歲機場」兩份清單，用上方標籤一起篩選。營業時間以店家當天公告為準，出發前請再確認。</p></div>
+    <div class="seg" id="scopeBtns" role="group" aria-label="清單範圍"></div>
     <details class="fdet" id="dCat"><summary><span>料理</span><b id="sCat">全部</b></summary><div class="filters" id="foodCats"></div></details>
     <details class="fdet" id="dStn"><summary><span>最近車站</span><b id="sStn">全部</b></summary><div class="filters" id="foodStns"></div></details>
+    <details class="fdet" id="dACat" hidden><summary><span>料理</span><b id="sACat">全部</b></summary><div class="filters" id="aCats"></div></details>
+    <details class="fdet" id="dALoc" hidden><summary><span>樓層位置</span><b id="sALoc">全部</b></summary><div class="filters" id="aLocs"></div></details>
+    <details class="fdet" id="dASec" hidden><summary><span>安檢</span><b id="sASec">全部</b></summary><div class="filters" id="aSecs"></div></details>
+    <p class="small muted" id="airNote" hidden style="margin:2px 0 6px">這份機場清單沒有營業時間和地圖連結，營業時間請看 <a class="lnk" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/" target="_blank" rel="noopener noreferrer">新千歲機場官網</a>。</p>
     <p class="small muted" id="foodCount" style="margin:-2px 0 12px"></p>
     <div class="grid g3" id="foodGrid"></div>
   </section>
@@ -487,7 +532,7 @@ var DAYS=[
   ]},
  {n:4,date:'2027-01-06',md:'1/6',dow:'三',short:'札幌市區購物',title:'北海道神宮・札幌購物日',lodge:true,
   facts:[['神宮開放','7:00–16:00'],['地鐵','約 ¥250（預估）']],
-  eat:{l:'海鮮 / 拉麵：Toriton 圓山店、支那麵 鋳 拉麵店',d:'燒肉；加碼夜聖代或居酒屋'},
+  eat:{l:'海鮮 / 拉麵',d:'燒肉'},
   guide:true,
   stops:[
    {time:'09:00',name:'札幌站出發',note:'搭地鐵往円山公園站。'},
@@ -506,7 +551,7 @@ var DAYS=[
    {via:[{m:'walk',t:'步行約 4 分到西改札口'}],time:'09:30',name:'JR 札幌站',note:'準備搭 JR。'},
    {via:[{m:'train',t:'JR 快速 Airport · 33–43 分 · ¥1,230'}],time:'10:00',name:'新千歲機場',note:'約 10:45 抵達，先在國際線航廈辦完報到、寄行李。'},
    {time:'11:30',name:'逛機場',note:'北海道拉麵道場在國內線航廈 3 樓（安檢前），共 10 家，多數營業到 21:00，營業時間以當天為準。其他店家（如 ROYCE’ Chocolate World）當天確認。'},
-   {time:'13:00',name:'機場午餐',note:'拉麵道場、美食街。'},
+   {time:'13:00',name:'機場午餐',note:'拉麵道場、美食街。',links:[{air:1,t:'美食地圖：新千歲機場'}]},
    {via:[{m:'plane',t:'BR115 · 長榮航空'}],time:'15:20',name:'起飛返台',note:'18:55 抵達桃園 第二航廈。'}
   ]}
 ];
@@ -576,13 +621,17 @@ function shopSvg(m){
   }
   return o+'</svg>';
 }
-function shopHtml(){
-  return '<details class="gd shop"><summary>購物指南：位置圖與樓層</summary><div class="shop-b"><p class="small muted">圖上的數字對應下方各區的樓層與品牌。示意圖，距離與方位不依比例。</p>'+
-  SHOP.map(function(m){
-    return '<div class="shopcard"><div class="shop-h"><b>'+esc(m.t)+'</b><span class="small muted">'+esc(m.sub)+'</span></div>'+shopSvg(m)+
+function shopHtml(i){
+  var m=SHOP[i];
+  return '<div class="shopcard" style="margin-top:0"><div class="shop-h"><b>'+esc(m.t)+'</b><span class="small muted">'+esc(m.sub)+'</span></div>'+shopSvg(m)+
     '<div class="shoplist">'+m.cards.map(function(c){return '<div class="shopitem" style="border-left-color:'+c.c+'"><h4><span class="num" style="background:'+c.c+'">'+esc(c.num)+'</span>'+esc(c.n)+'</h4><div class="chips">'+c.chips.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</div></div>'}).join('')+'</div></div>';
-  }).join('')+'</div></details>';
 }
+var SHOPTAB=['札幌車站區','市區地下街'];
+function renderShop(){
+  $('#shopBtns').innerHTML=SHOPTAB.map(function(t,i){return '<button class="fbtn" type="button" data-i="'+i+'" aria-pressed="'+(shopSel===i)+'">'+t+'</button>'}).join('');
+  $('#shopBody').innerHTML=shopHtml(shopSel);
+}
+$('#shopBtns').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;shopSel=+b.dataset.i;renderShop()});
 /* ---------- toast ---------- */
 var toastT;
 function toast(msg){
@@ -600,39 +649,68 @@ var CUR_ORDER=['JPY','TWD','USD'];
 /* ---------- food map (read only) ---------- */
 var FOOD=[{"n":"クレープとちょっといいお菓子「hotomugi」( 穂と麦 )","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29c8c36d0c43:0x66bea262e489bc92?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–17:00","t":"甜點（法式薄餅）","c":"甜點・伴手禮","s":"地鐵圓山公園站（約 370m）","k":"圓山公園站"},{"n":"海鮮爐端燒・燒鳥 Shinobure 薄野店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29214469d95f:0x6d4fb4a6f529ef63?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 17:00–00:00","t":"居酒屋（爐端燒／燒鳥）","c":"居酒屋","s":"地鐵薄野站（約 290m）","k":"薄野站"},{"n":"㈱マルサン三上商店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29ae3bf35f37:0x215d0a7157abfe90?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 07:00–15:00","t":"海鮮／魚販（可現蒸內用）","c":"海鮮・螃蟹","s":"JR桑園站（約 730m）","k":"桑園站"},{"n":"北海道ジンギスカンMASAJINすすきの本店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2985aaf7deb7:0xd4939d8c6dc6df81?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 17:00–23:00","t":"燒肉（成吉思汗烤羊肉）","c":"燒肉","s":"地鐵薄野站（約 170m）","k":"薄野站"},{"n":"涮涮 萵苣 札幌站前店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2964316fa49b:0x1f6f93fa070eb17d?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:30–14:30、17:00–22:00","t":"火鍋（涮涮鍋吃到飽）","c":"火鍋","s":"地鐵札幌站（約 130m）","k":"札幌站"},{"n":"Iki Izakaya Oiyo Susukino Minami 4-jo","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29847adb6ebf:0x53602fb19d9a789f?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 17:00–01:00","t":"居酒屋","c":"居酒屋","s":"地鐵薄野站（約 150m）","k":"薄野站"},{"n":"和牛と海鮮 しゃぶ平","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29003495bd49:0xf087b38c1705683e?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一二、四至六 17:00–05:00；週日 17:00–02:00（週三公休）","t":"火鍋（涮涮鍋／壽喜燒）","c":"火鍋","s":"地鐵薄野站（約 60m）","k":"薄野站"},{"n":"海膽專門店 世壱屋 札幌南二條店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b290044cc68c9:0xdf94ade0a79b130d?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至三、五六 09:00–16:00、18:00–23:00；週四、日 09:00–16:00","t":"海鮮丼（海膽專門）","c":"海鮮・螃蟹","s":"地鐵大通站（約 330m）","k":"大通站"},{"n":"魔法のらんぷ 円山店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29ef01f307df:0xd02c723748261e12?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週二至日 11:30–14:30、17:00–21:00（週一公休）","t":"牛排／漢堡排","c":"排類・定食","s":"地鐵圓山公園站（約 690m）","k":"圓山公園站"},{"n":"Otaru Poseidon Main Shop","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae05018366bcf:0xe30eb33343ed20be?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–18:00","t":"海鮮丼／烤海鮮","c":"海鮮・螃蟹","s":"JR南小樽站（約 790m）","k":"南小樽站"},{"n":"Beef Cutlet Otaru Kurosawa","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae10c41f12daf:0xf4688cd05a94161a?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–15:00、17:00–19:30","t":"日式料理（炸牛排）","c":"排類・定食","s":"JR小樽站（約 710m）","k":"小樽站"},{"n":"Takinami Donburi Restaurant — Donburi of Otaru North","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae1acdc42bf8f:0x1773dce5d372b1ca?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 07:00–17:30","t":"海鮮丼","c":"海鮮・螃蟹","s":"JR小樽站（約 210m）","k":"小樽站"},{"n":"Fresh Fish Diner KAWASHIMA","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae1ace0cebf5f:0xb2bce096bef20772?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 07:00–16:00","t":"海鮮丼／螃蟹","c":"海鮮・螃蟹","s":"JR小樽站（約 170m）","k":"小樽站"},{"n":"Ajidokoro Takeda（kaisen)","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae1acddcc54e1:0xc6c66f762d619633?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 07:00–16:00","t":"海鮮丼／螃蟹","c":"海鮮・螃蟹","s":"JR小樽站（約 180m）","k":"小樽站"},{"n":"Marumiya","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae1acdc5d6be7:0xc269316c61ca7633?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 09:00–17:00","t":"海鮮食堂／定食","c":"海鮮・螃蟹","s":"JR小樽站（約 230m）","k":"小樽站"},{"n":"Dinner Bell","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2988c42866c5:0xfae9589ad82dbbff?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"24 小時營業","t":"超級市場","c":"超市","s":"地鐵薄野站（約 470m）","k":"薄野站"},{"n":"MyBasket超市 北5條西10丁目店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29a186325c1d:0x9b78564890cefa7f?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 07:00–23:00","t":"超級市場","c":"超市","s":"JR桑園站（約 810m）","k":"桑園站"},{"n":"My Basket Minami 2-jo Nishi 8-chome","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b299aa8db72c3:0xe8bf17804a639039?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 07:00–23:00","t":"超級市場","c":"超市","s":"地鐵西11丁目站（約 380m）","k":"西11丁目站"},{"n":"Sapporo tsunagu yokocho (izakaya valley-15 restaurant )","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b291f14f63b4f:0xcabb40db6843d283?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至六 17:00–00:00（週日公休）","t":"居酒屋（美食街）","c":"居酒屋","s":"JR札幌站（約 430m）","k":"札幌站"},{"n":"個室焼肉つばめ本店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298464530f0d:0xe57a820ee2381735?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一二、四至日 16:00–23:00（週三公休）","t":"燒肉","c":"燒肉","s":"地鐵薄野站（約 110m）","k":"薄野站"},{"n":"炉端焼くし炉","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2986d9a00aa9:0x94fdac4d9e7e8b9a?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至六 17:00–23:00（週日公休）","t":"居酒屋（爐端燒）","c":"居酒屋","s":"地鐵薄野站（約 280m）","k":"薄野站"},{"n":"札幌螃蟹家總店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29838aa791df:0x82516a916deb1aa5?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–15:00、17:00–22:00","t":"螃蟹料理","c":"海鮮・螃蟹","s":"地鐵薄野站（約 200m）","k":"薄野站"},{"n":"Sukiyaki Sankousha","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298405c303a9:0xf14209faf8df4a02?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至六 11:30–14:30、17:00–22:30（週日公休）","t":"火鍋（壽喜燒）","c":"火鍋","s":"地鐵豐水薄野站（約 190m）","k":"豐水薄野站"},{"n":"Gyu no Ishizaki (Wagyu Shabushabu and Sukiyaki)","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29847a2037e5:0x39f4114ba74941b?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至六 17:00–23:00（週日公休）","t":"火鍋（涮涮鍋／壽喜燒）","c":"火鍋","s":"地鐵薄野站（約 170m）","k":"薄野站"},{"n":"すき焼き・うに・海鮮土鍋ご飯 はなすき' ll","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29bca35ca3f3:0xb027c6e887c5a2e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至六 17:00–00:00（週日公休）","t":"火鍋（壽喜燒）／海鮮土鍋飯","c":"火鍋","s":"地鐵薄野站（約 230m）","k":"薄野站"},{"n":"Kani Tei","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2985f6752205:0x6a75afc556cd781e?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 17:00–22:30","t":"螃蟹料理","c":"海鮮・螃蟹","s":"地鐵薄野站（約 320m）","k":"薄野站"},{"n":"一蘭拉麵札幌薄野店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29d4361fd70b:0x178bde0345422e85?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"24 小時營業","t":"拉麵","c":"拉麵","s":"地鐵薄野站（約 220m）","k":"薄野站"},{"n":"支那麵 鋳","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29dba9c7f503:0x83797cecd58b04d2?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–14:30","t":"拉麵","c":"拉麵","s":"地鐵圓山公園站（約 360m）","k":"圓山公園站"},{"n":"円山牛乳販売店 丸井今井店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b290079a0f6f3:0x4aa1efc0ef7816a3?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 10:30–20:00","t":"甜點（霜淇淋／牛奶）","c":"甜點・伴手禮","s":"地鐵大通站（約 50m）","k":"大通站"},{"n":"Rojiura Curry SAMURAI(湯珈哩）","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298516fe3d0d:0x38510d05a5b187a4?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 12:00–15:30、17:30–22:30","t":"湯咖哩","c":"湯咖哩","s":"地鐵薄野站（約 280m）","k":"薄野站"},{"n":"Suage+ Soup Curry","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298454c641bf:0x91c019c2cebc6973?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至五 11:30–21:00；週六日 11:00–21:00","t":"湯咖哩","c":"湯咖哩","s":"地鐵薄野站（約 170m）","k":"薄野站"},{"n":"SOUP CURRY KING","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298367f69093:0x9ca8cff6d9f20b3c?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至五 11:30–15:30、17:30–21:30；週六日 11:30–21:30","t":"湯咖哩","c":"湯咖哩","s":"地鐵大通站（約 260m）","k":"大通站"},{"n":"Kaisendon Umedo Sapporo Store","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29b1b96d89f7:0xf358ea404360a40a?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 07:00–15:00","t":"海鮮丼／螃蟹","c":"海鮮・螃蟹","s":"地鐵二十四軒站（約 550m）","k":"二十四軒站"},{"n":"みっふぃーおやつ堂 小樽店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae15e4c1baa73:0xb862aef326059624?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 09:30–17:30","t":"甜點／伴手禮","c":"甜點・伴手禮","s":"JR南小樽站（約 640m）","k":"南小樽站"},{"n":"Sankaku-tei","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae1acdc5d6be7:0xf52496fc230faec5?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至三、五至日 08:30–15:00（週四公休）","t":"海鮮丼／螃蟹","c":"海鮮・螃蟹","s":"JR小樽站（約 210m）","k":"小樽站"},{"n":"迴轉壽司 和樂 小樽店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae04e0922cae9:0x22ba847b0344de99?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–15:30、17:00–21:30","t":"迴轉壽司","c":"壽司","s":"JR小樽站（約 910m）","k":"小樽站"},{"n":"Soup Curry Treasure","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b299e3b3fffff:0xeb21514d2bba58b9?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:30–15:00、17:00–20:30","t":"湯咖哩","c":"湯咖哩","s":"地鐵大通站（約 300m）","k":"大通站"},{"n":"スープカレーGARAKU sitatte sapporo店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29828bada8c1:0x8679e3a0036494f9?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:30–15:00、17:00–20:30","t":"湯咖哩","c":"湯咖哩","s":"地鐵札幌站（約 200m）","k":"札幌站"},{"n":"Ramai Sapporo Chuō","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298fd417673b:0xfc8101ad6e146891?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:30–23:00","t":"湯咖哩","c":"湯咖哩","s":"地鐵西11丁目站（約 470m）","k":"西11丁目站"},{"n":"湯咖哩 Yellow","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2983afb9e101:0x5552df16431fa683?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至三、六日 11:30–21:00（週四、五公休）","t":"湯咖哩","c":"湯咖哩","s":"地鐵大通站（約 180m）","k":"大通站"},{"n":"湯咖喱 奥芝商店 実家","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b290acd8b439d:0x3f389af670e1d18a?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週二至日 11:00–15:00、17:00–20:30（週一公休）","t":"湯咖哩","c":"湯咖哩","s":"地鐵大通站（約 220m）","k":"大通站"},{"n":"Nishitondendori Soup Curry","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298b5553874f:0x32ade64d48f44690?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一二、四至日 11:00–23:00（週三公休）","t":"湯咖哩","c":"湯咖哩","s":"地鐵西11丁目站（約 1150m）","k":"西11丁目站"},{"n":"SOUP CURRY KING ゲートウェイ店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29f4a23cb067:0xe0f266772bcdb398?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至五 11:30–15:30、17:30–21:30；週六日 11:30–21:30","t":"湯咖哩","c":"湯咖哩","s":"JR札幌站（約 330m）","k":"札幌站"},{"n":"塩ホルモン 炭や 札幌駅西口店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2975262603ed:0xf03ef366a321e308?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至五 17:00–23:30；週六 16:00–23:00；週日 16:00–22:30","t":"燒肉（內臟燒肉）","c":"燒肉","s":"JR札幌站（約 390m）","k":"札幌站"},{"n":"なごやか亭 Nagoyaka亭 白石本通店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2bbc322fffff:0xe92519d23cadd35f?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–21:30","t":"迴轉壽司","c":"壽司","s":"地鐵南鄉7丁目站（約 720m）","k":"南鄉7丁目站"},{"n":"Toriton Kita 8","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2973685b1abf:0x1379fbec79f90944?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–22:00","t":"迴轉壽司","c":"壽司","s":"地鐵東區役所前站（約 670m）","k":"東區役所前站"},{"n":"Hokkaido Soup Curry Restaurant Okushiba Shoten Okushibaa chan","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29c4ccdde5bd:0x60761e6e32e4680?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至三、五至日 11:00–15:00（週四公休）","t":"湯咖哩","c":"湯咖哩","s":"地鐵西28丁目站（約 850m）","k":"西28丁目站"},{"n":"LeTao Canal Plaza Store","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae16fa65ad873:0xc1c73c0ab90643ac?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 10:00–22:00","t":"甜點／咖啡廳","c":"甜點・伴手禮","s":"JR小樽站（約 670m）","k":"小樽站"},{"n":"米十汁(コメトシル)","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b290048ef03e5:0x28b8792765ceaca4?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 10:00–15:00","t":"日式食堂／飯類","c":"排類・定食","s":"地鐵西11丁目站（約 480m）","k":"西11丁目站"},{"n":"Tiger Curry Akarenga Terrace","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29c1b490a26b:0xa244bb4a6f1f3b10?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–22:00","t":"湯咖哩","c":"湯咖哩","s":"地鐵札幌站（約 210m）","k":"札幌站"},{"n":"六花亭 札幌本店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b299f95d09a37:0x6ada9513ed3ab61e?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一二、四至日 10:00–17:30（週三公休）","t":"甜點／伴手禮","c":"甜點・伴手禮","s":"地鐵札幌站（約 330m）","k":"札幌站"},{"n":"Parfait, coffee, liquor, Sato","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2983076eaaab:0x78d5f2155fef4318?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週日至四 13:00–00:00；週五六 13:00–01:00","t":"甜點（聖代）／咖啡酒吧","c":"甜點・伴手禮","s":"地鐵大通站（約 160m）","k":"大通站"},{"n":"Sandria","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298be5a16c23:0x74ad323094a3012c?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"24 小時營業","t":"輕食（三明治外帶）","c":"輕食","s":"地鐵中島公園站（約 760m）","k":"中島公園站"},{"n":"Kitakaro Otaru Main Shop","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae05a9a019e6f:0xc3f4e08490b22249?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 10:00–18:00","t":"甜點／伴手禮","c":"甜點・伴手禮","s":"JR南小樽站（約 520m）","k":"南小樽站"},{"n":"SHO-RIN Susukino Main Store","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29869d52b8e9:0xef8e17d76c03ea55?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至六 11:00–03:00；週日 11:00–23:00","t":"湯咖哩","c":"湯咖哩","s":"地鐵薄野站（約 80m）","k":"薄野站"},{"n":"味噌拉麵 すみれ","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29846440e2ed:0x87af262184912ecf?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–00:00","t":"拉麵","c":"拉麵","s":"地鐵薄野站（約 120m）","k":"薄野站"},{"n":"札幌拉麵 葉隱","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2917e781ec59:0x4f1b85113e6f0faf?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 18:00–06:00","t":"拉麵","c":"拉麵","s":"地鐵薄野站（約 280m）","k":"薄野站"},{"n":"大安ホルモン 厚別店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2b642e69ab01:0xaa094a826a8f41d8?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 17:30–00:00","t":"燒肉（內臟燒肉）","c":"燒肉","s":"地鐵雲雀之丘站（ひばりが丘）（約 410m）","k":"雲雀之丘站"},{"n":"かま栄 札幌大丸店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2975384d32cf:0x619c8d206ff4faec?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 10:00–20:00","t":"熟食／魚板伴手禮","c":"甜點・伴手禮","s":"JR札幌站（約 200m）","k":"札幌站"},{"n":"甜點老店 千秋庵 本店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29848689ffd3:0x47b6a2a79163d7ac?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 10:00–20:00","t":"甜點／伴手禮","c":"甜點・伴手禮","s":"地鐵薄野站（約 170m）","k":"薄野站"},{"n":"ノースマン大丸札幌店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29d61add4401:0x6e97c92e71f0dfc8?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 10:00–20:00","t":"甜點／伴手禮","c":"甜點・伴手禮","s":"JR札幌站（約 140m）","k":"札幌站"},{"n":"おにぎりうたり","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29005e62b609:0x7f6b276972028e02?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 08:30–14:30","t":"日式輕食（飯糰／丼飯）","c":"輕食","s":"地鐵大通站（約 410m）","k":"大通站"},{"n":"Nigirimeshi","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29866d6da8f5:0x351a6bd0aaed0b02?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"24 小時營業","t":"日式輕食（飯糰）","c":"輕食","s":"地鐵薄野站（約 240m）","k":"薄野站"},{"n":"北一硝子 三号館","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0ae05a9dc3ffff:0x9fde1cdddbdce4ae?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 09:00–18:00","t":"景點／玻璃工藝店（附咖啡廳）","c":"景點","s":"JR南小樽站（約 580m）","k":"南小樽站"},{"n":"炸豬排 檍(Aoki) 札幌大通店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29c45b40461d:0x5be6c76dd5ea4054?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–15:00、17:00–21:00","t":"日式料理（炸豬排）","c":"排類・定食","s":"地鐵大通站（約 240m）","k":"大通站"},{"n":"迴轉壽司 Toriton 圓山店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29b8d77f71dd:0x622facacf1230dfc?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–22:00","t":"迴轉壽司","c":"壽司","s":"地鐵西28丁目站（約 510m）","k":"西28丁目站"},{"n":"牛肉涮涮鍋・壽喜燒專門店 禪","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b298306c92a67:0xf81720abb46e258e?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 17:00–23:00","t":"火鍋（涮涮鍋／壽喜燒）","c":"火鍋","s":"地鐵大通站（約 300m）","k":"大通站"},{"n":"RAZAN Charcoal-Grilled Wagyu Yakiniku Susukino Branch","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2992849886cd:0xc17f1d840b0b539d?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 17:00–00:00","t":"燒肉","c":"燒肉","s":"地鐵薄野站（約 370m）","k":"薄野站"},{"n":"Maruyama Milk Store","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29852ec6dbed:0x9bed08e221247594?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一、三至日 11:00–18:00（週二公休）","t":"甜點（霜淇淋／牛奶）","c":"甜點・伴手禮","s":"地鐵圓山公園站（約 150m）","k":"圓山公園站"},{"n":"森彥咖啡","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29e9a0bbd7bd:0x482ccc3a7e34c6e1?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 09:00–19:00","t":"咖啡廳／甜點","c":"甜點・伴手禮","s":"地鐵圓山公園站（約 280m）","k":"圓山公園站"},{"n":"Yakitori Fukudori やき鳥 福鳥 本店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29839ad23921:0xcc02207e8bf17b20?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至六 16:00–22:30（週日公休）","t":"居酒屋（串燒／燒鳥）","c":"居酒屋","s":"地鐵薄野站（約 210m）","k":"薄野站"},{"n":"Nouilles Japonaise Tokuichi","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29f8ee1b3569:0xee5cbca909a4000d?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一二、四至日 09:00–15:00（週三公休）","t":"拉麵","c":"拉麵","s":"地鐵二十四軒站（約 550m）","k":"二十四軒站"},{"n":"札幌円山JIN燒肉","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29ee45a8f507:0x78b0f0e8c8f9cb5d?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週二三、五 17:30–22:30；週六日 17:00–22:30（週一、四公休）","t":"燒肉","c":"燒肉","s":"地鐵圓山公園站（約 800m）","k":"圓山公園站"},{"n":"GAjA ガヤ すすきの店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2a284bde24a1:0x6574795f22c993c0?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 17:00–05:00","t":"燒肉","c":"燒肉","s":"地鐵豐水薄野站（約 90m）","k":"豐水薄野站"},{"n":"Yakiniku Tokuju","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b290027720817:0x4669797fbcf9071d?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:00–23:00","t":"燒肉","c":"燒肉","s":"地鐵札幌站（約 140m）","k":"札幌站"},{"n":"Uokichi","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b29cdb5ad2197:0x172ae1a47a862b28?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週日至三 17:00–00:00；週四至六 17:00–02:00","t":"居酒屋（關東煮）","c":"居酒屋","s":"地鐵薄野站（約 130m）","k":"薄野站"},{"n":"拉麵 札幌一粒庵","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2974467cb459:0x5e18cf305874b50f?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一 11:00–16:00；週三至五 11:00–15:00、17:00–21:00；週六日 11:00–21:00（週二公休）","t":"拉麵","c":"拉麵","s":"地鐵札幌站（約 310m）","k":"札幌站"},{"n":"Keyaki","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2986880affff:0xe124a96fc21459b3?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至六 10:30–03:00；週日 10:30–02:00","t":"拉麵","c":"拉麵","s":"地鐵薄野站（約 180m）","k":"薄野站"},{"n":"Soup Curry GARAKU Sapporo Main Restaurant","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2983866b6d43:0xe8ce13d29d5f389b?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:30–15:00、17:00–20:30","t":"湯咖哩","c":"湯咖哩","s":"地鐵大通站（約 390m）","k":"大通站"},{"n":"札幌螃蟹本家 札幌站前本店","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f0b2975bf96ece9:0x9a77a11052acfecb?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"每日 11:30–22:00","t":"螃蟹料理","c":"海鮮・螃蟹","s":"地鐵札幌站（約 160m）","k":"札幌站"},{"n":"冰雪之門","u":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f75206a59da888b:0x5e37ab7b597ab1ab?entry=gemini&utm_source=gemini&utm_campaign=gem-default","h":"週一至五 11:00–15:00、16:30–22:30；週六日 11:00–22:30","t":"螃蟹料理","c":"海鮮・螃蟹","s":"地鐵豐水薄野站（約 120m）","k":"豐水薄野站"}];
 var FCATS=["拉麵", "湯咖哩", "火鍋", "燒肉", "居酒屋", "海鮮・螃蟹", "壽司", "排類・定食", "輕食", "甜點・伴手禮", "超市", "景點"];
-var foodCat='全部',foodStn='全部';
+var AIR=[{"n":"FIGHTERS DINING ROSTER","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Green Pockets International Flights Departure Gate Shop","c":"咖啡・快餐","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"HOKKAIDO WAGYU GYUBIDO","c":"洋食・中韓料理","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"Baikoken","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"kikuyo shokudo","c":"海鮮","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Ittouan","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Indian Curry Dining Cobara-Hetta","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"蝦夷前蕎麥面和豬肉蓋飯北堂","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"ebizen","c":"海鮮","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Ebisoba Ichigen","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"OTARU NEWSANKO","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"CAFÉ SKY LIBRARY","c":"咖啡・快餐","l":"國際線航廈 4F","s":"國際線 安檢前"},{"n":"Cafe Terrace Boren","c":"咖啡・快餐","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"KAMADO MARUYAMA","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"KITA Curry","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Yunke no Shokutaku Korean Restaurant","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Kantaro new chitose airport shop","c":"海鮮","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Kitaguni no sushi HANABUSA","c":"海鮮","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"北味鈴花國際線門市","c":"海鮮","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"Restaurant Yukku","c":"海鮮","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Ginshari Hokkaido","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"KEYAKI","c":"拉麵","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"THE BAR／THE CIGAR BAR","c":"酒吧","l":"國際線航廈 4F","s":"國際線 安檢前"},{"n":"SAKUFUTEI","c":"海鮮","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"SAPPORO HIENN","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"sapporo misoramen senmonten keyaki","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"SAPPORO RAMEN DAISHIN","c":"拉麵","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"SAPPORO RAMEN DAISHIN","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Sapporo ramen yukiakari","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"the earth rook&tarry","c":"酒吧","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"SHIMOGAMO-SARYO KITANOHANARE","c":"日本料理","l":"國際線航廈 4F","s":"國際線 安檢前"},{"n":"SHODAI SHINCHITOSEKUKOTEN","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"newchitose airport resutaurant by Royal Host","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"湯咖哩樂協新千歲機場店","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Soup Curry Lavi New Chitose Airport Branch","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"湯咖哩 雅樂新千歲機場店","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"STARBUCKS COFFEE NEW CHITOSE AIRPORT","c":"咖啡・快餐","l":"連絡設施 3F","s":"連絡設施"},{"n":"Tateru Yoshino Portom International北海道 (Portom International北海道內4F)","c":"洋食・中韓料理","l":"國際線航廈 4F","s":"國際線 安檢前"},{"n":"Specialty coffee shop","c":"咖啡・快餐","l":"連絡設施 2F","s":"國內線 安檢前"},{"n":"teshikaga ramen","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Tempura Tendon Tenya NewChitoseAirport Restaurant","c":"日本料理","l":"國內線航廈 1F","s":"國內線 安檢前"},{"n":"TOA COFFEE NEW CHITOSE AIRPORT SHOP","c":"咖啡・快餐","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"北海道小麥義大利麵餐廳 meer lounge","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"butadonmeijin","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Donburi-chaya","c":"海鮮","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"KANTARO","c":"海鮮","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"HAKODATE GOTOKEN","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Ajisai","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"HANABATAKEBOKUJO RACLÉTTÉ","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Hanamaru Udon New Chitose Airport Branch","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"BEER STAND SORACHI New Chitose Airport","c":"酒吧","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Freshness Burger New Chitose Airport Branch","c":"咖啡・快餐","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"PRONTO New Chitose airport","c":"咖啡・快餐","l":"國內線航廈 4F","s":"國內線 安檢前"},{"n":"BENITORAGYOUZABOU","c":"洋食・中韓料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Hokkaido Fukutei","c":"日本料理","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"HOKKAI-Kamameshi Seafood GIN-Syari FUKUTEI","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"北海道味增廚房","c":"日本料理","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"MATSUO JINGISUKAN New Chitose Airport Shop","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"MATSUO JINGISUKAN - New Chitose Airport Foodcourt","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"MISO KITCHEN","c":"日本料理","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"MITSUMOTO COFFEE","c":"咖啡・快餐","l":"國際線航廈 3F","s":"國際線 安檢前"},{"n":"MITSUMOTO COFFEE","c":"咖啡・快餐","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Miyakoshiya Coffee","c":"咖啡・快餐","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Shirakaba-Sansou","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"MOS BURGER","c":"咖啡・快餐","l":"國內線航廈 1F","s":"國內線 安檢前"},{"n":"森彥AIRPORT","c":"咖啡・快餐","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"YUKIJIRUSHI PARLOR International Flights Departure Gate Shop","c":"咖啡・快餐","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"Snow Brand Parlor Food Court Branch","c":"咖啡・快餐","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"Yoshinoya New Chitose Airport Shop","c":"日本料理","l":"國內線航廈 1F","s":"國內線 安檢前"},{"n":"Ramen SORA","c":"拉麵","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"World Wine Bar by Pieroth","c":"酒吧","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Wagon Cafe (North)","c":"咖啡・快餐","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"Wagon Cafe(South)","c":"咖啡・快餐","l":"國際線航廈 3F","s":"國際線 安檢後"},{"n":"HOKKAIDO FRUITS KOUJINSHA","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Milkissimo","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Royce' Chocolate World","c":"甜點","l":"連絡設施 3F","s":"連絡設施"},{"n":"siretoco sky sweets","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"LeTAO","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"KITAKARO NEW Chitose Airport Shop","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"kinotoya","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"CARAMEL KITCHEN","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"GOOD NEWS HOKKAIDO/ HOKKAIDO BROWN CHEESE","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Craft Studio/Ferme La Terre Biei新千歲機場工藝工作室店","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前","t":"雜貨・服飾、甜點"},{"n":"baskin-robbins 31ice cream","c":"甜點","l":"國內線航廈 3F","s":"國內線 安檢前"},{"n":"札幌千秋庵 新千歲機場店","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"札幌農學院新千歲機場工廠店","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Jersey Brown","c":"甜點","l":"連絡設施 3F","s":"連絡設施"},{"n":"Chocolatier Masále","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"SNOW CHEESE","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"NOUVELLE VAGUE LeTAO Chocolatier","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Hakodate Pastry Snaffle’s New Chitose Airport","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Hanabatake Ranch","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Hokkaido Milk Kasutera","c":"甜點","l":"連絡設施 3F","s":"連絡設施"},{"n":"Milk&Parfait Yotsuba White Cosy","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"morimoto new chitose airport shop","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Snow Brand Parlor","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Ryugetsu Sanporoku studio","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"ROYCE'","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"},{"n":"Wakasaimo New Chitose Airport","c":"甜點","l":"國內線航廈 2F","s":"國內線 安檢前"}];
+var ACATS=['拉麵','海鮮','日本料理','洋食・中韓料理','咖啡・快餐','甜點','酒吧'];
+var ALOCS=['國內線 1F','國內線 2F','國內線 3F','國內線 4F','國際線 3F','國際線 4F','連絡設施 2F','連絡設施 3F'].map(function(x){return x.replace(' ','航廈 ').replace('連絡設施航廈','連絡設施')});
+var ASECS=['國內線 安檢前','國內線 安檢後','國際線 安檢前','國際線 安檢後','連絡設施'];
+var foodScope='city',foodCat='全部',foodStn='全部',aCat='全部',aLoc='全部',aSec='全部';
 function safeUrl(u){u=String(u||'').trim();return /^https:\/\/[^\s<>"']+$/.test(u)?u:''}
-function chipRow(sel,label,items,cur,total,attr){
+function chipRow(sel,items,cur,total,attr){
   $(sel).innerHTML=['全部'].concat(items.map(function(i){return i[0]})).map(function(c){
     var n=c==='全部'?total:items.filter(function(i){return i[0]===c})[0][1];
     return '<button class="fbtn" type="button" '+attr+'="'+esc(c)+'" aria-pressed="'+(c===cur)+'">'+esc(c)+'<small>'+n+'</small></button>'}).join('');
 }
+function counts(list,key){var m={};list.forEach(function(f){m[f[key]]=(m[f[key]]||0)+1});return m}
+function fixedItems(order,m){return order.filter(function(c){return m[c]}).map(function(c){return [c,m[c]]})}
 function renderFood(){
-  var cc={},sc={},sf={};
-  FOOD.forEach(function(f){cc[f.c]=(cc[f.c]||0)+1;sc[f.k]=(sc[f.k]||0)+1;if(!(f.k in sf))sf[f.k]=Object.keys(sf).length});
-  var cats=FCATS.filter(function(c){return cc[c]}).map(function(c){return [c,cc[c]]});
-  var stns=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||sf[a]-sf[b]}).map(function(k){return [k,sc[k]]});
-  chipRow('#foodCats','料理',cats,foodCat,FOOD.length,'data-c');
-  chipRow('#foodStns','最近車站',stns,foodStn,FOOD.length,'data-s');
-  var shown=FOOD.filter(function(f){return (foodCat==='全部'||f.c===foodCat)&&(foodStn==='全部'||f.k===foodStn)});
-  if(foodCat==='全部'){shown=shown.map(function(f,i){return [FCATS.indexOf(f.c),i,f]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(a){return a[2]})}
-  $('#sCat').textContent=foodCat;$('#sStn').textContent=foodStn;
+  $('#scopeBtns').innerHTML=[['city','市區・小樽',FOOD.length],['airport','新千歲機場',AIR.length]].map(function(x){return '<button class="fbtn" type="button" data-sc="'+x[0]+'" aria-pressed="'+(foodScope===x[0])+'">'+x[1]+'<small>'+x[2]+'</small></button>'}).join('');
+  ['dCat','dStn'].forEach(function(i){$('#'+i).hidden=foodScope!=='city'});
+  ['dACat','dALoc','dASec'].forEach(function(i){$('#'+i).hidden=foodScope!=='airport'});
+  $('#airNote').hidden=foodScope!=='airport';
+  var shown;
+  if(foodScope==='city'){
+    var cc=counts(FOOD,'c'),sc=counts(FOOD,'k'),sf={};
+    FOOD.forEach(function(f){if(!(f.k in sf))sf[f.k]=Object.keys(sf).length});
+    chipRow('#foodCats',fixedItems(FCATS,cc),foodCat,FOOD.length,'data-c');
+    chipRow('#foodStns',Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||sf[a]-sf[b]}).map(function(k){return [k,sc[k]]}),foodStn,FOOD.length,'data-s');
+    $('#sCat').textContent=foodCat;$('#sStn').textContent=foodStn;
+    shown=FOOD.filter(function(f){return (foodCat==='全部'||f.c===foodCat)&&(foodStn==='全部'||f.k===foodStn)});
+    if(foodCat==='全部'){shown=shown.map(function(f,i){return [FCATS.indexOf(f.c),i,f]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(a){return a[2]})}
+    $('#foodGrid').innerHTML=shown.length?shown.map(function(f){
+      var u=safeUrl(f.u);
+      var nm=u?'<a class="nm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(f.n)+ico('ext').replace('class="ic "','class="ic" style="width:13px;height:13px" ')+'</a>':esc(f.n);
+      return '<article class="card food"><div class="top"><span class="k">'+esc(f.c)+'</span><span class="stp">'+ico('pin').replace('class="ic "','class="ic" style="width:12px;height:12px" ')+esc(f.s)+'</span></div><h4>'+nm+'</h4>'+
+        (f.t&&f.t!==f.c?'<span class="ty">'+esc(f.t)+'</span>':'')+
+        '<div class="hr2"><b>營業時間</b>'+esc(f.h)+'</div></article>';
+    }).join(''):'<div class="empty" style="grid-column:1/-1">這個組合下沒有店家，換一個車站或料理看看。</div>';
+  }else{
+    chipRow('#aCats',fixedItems(ACATS,counts(AIR,'c')),aCat,AIR.length,'data-ac');
+    chipRow('#aLocs',fixedItems(ALOCS,counts(AIR,'l')),aLoc,AIR.length,'data-al');
+    chipRow('#aSecs',fixedItems(ASECS,counts(AIR,'s')),aSec,AIR.length,'data-as');
+    $('#sACat').textContent=aCat;$('#sALoc').textContent=aLoc;$('#sASec').textContent=aSec;
+    shown=AIR.filter(function(f){return (aCat==='全部'||f.c===aCat)&&(aLoc==='全部'||f.l===aLoc)&&(aSec==='全部'||f.s===aSec)});
+    shown=shown.map(function(f,i){return [ACATS.indexOf(f.c),ALOCS.indexOf(f.l),i,f]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]}).map(function(a){return a[3]});
+    $('#foodGrid').innerHTML=shown.length?shown.map(function(f){
+      var before=/安檢前/.test(f.s),after=/安檢後/.test(f.s);
+      return '<article class="card food"><div class="top"><span class="k">'+esc(f.c)+'</span></div><div class="nrow"><h4>'+esc(f.n)+'</h4><span class="sec '+(before?'bf':after?'af':'')+'">'+esc(f.s)+'</span></div>'+(f.t?'<span class="ty">'+esc(f.t)+'</span>':'')+
+        '<div class="hr2"><b>位置</b>'+esc(f.l)+'</div></article>';
+    }).join(''):'<div class="empty" style="grid-column:1/-1">這個組合下沒有店家，換一個條件看看。</div>';
+  }
   $('#foodCount').textContent='顯示 '+shown.length+' 間';
-  $('#foodGrid').innerHTML=shown.length?shown.map(function(f){
-    var u=safeUrl(f.u);
-    return '<article class="card food"><span class="k">'+esc(f.c)+'</span><h4>'+esc(f.n)+'</h4>'+
-      (f.t&&f.t!==f.c?'<span class="ty">'+esc(f.t)+'</span>':'')+
-      '<div class="hrs"><b>營業時間</b>'+esc(f.h)+'</div>'+
-      '<div class="hrs stn"><b>最近車站</b>'+esc(f.s)+'</div>'+
-      (u?'<div class="links"><a class="lnk" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Google Maps'+ico('ext').replace('class="ic "','class="ic" style="width:14px;height:14px" ')+'</a></div>':'')+'</article>';
-  }).join(''):'<div class="empty" style="grid-column:1/-1">這個組合下沒有店家，換一個車站或料理看看。</div>';
 }
-$('#foodCats').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;foodCat=b.dataset.c;$('#dCat').open=false;renderFood()});
-$('#foodStns').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;foodStn=b.dataset.s;$('#dStn').open=false;renderFood()});
+function bindFood(id,box,attr,key,rowBox){
+  $(id).addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;
+    var v=b.getAttribute(attr);
+    if(key==='foodCat')foodCat=v;else if(key==='foodStn')foodStn=v;else if(key==='aCat')aCat=v;else if(key==='aLoc')aLoc=v;else aSec=v;
+    $(box).open=false;renderFood()});
+}
+bindFood('#foodCats','#dCat','data-c','foodCat');bindFood('#foodStns','#dStn','data-s','foodStn');
+bindFood('#aCats','#dACat','data-ac','aCat');bindFood('#aLocs','#dALoc','data-al','aLoc');bindFood('#aSecs','#dASec','data-as','aSec');
+$('#scopeBtns').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;foodScope=b.dataset.sc;renderFood()});
 
 /* ---------- nav / router ---------- */
-var PAGES=[['flights','航班住宿','plane'],['itinerary','每日行程','route'],['food','美食地圖','pin']];
-var curDay=1;
+var PAGES=[['flights','航班住宿','plane'],['itinerary','每日行程','route'],['food','美食地圖','pin'],['shop','購物指南','bag']];
+var curDay=1,CN=['一','二','三','四','五'],shopSel=0;
 (function(){
   var t=todayISO();DAYS.forEach(function(d){if(d.date===t)curDay=d.n});
 })();
@@ -642,6 +720,7 @@ function buildTabs(){
 function shopUrl(n){var f=FOOD.filter(function(x){return x.n===n})[0];return f?f.u:''}
 function linkHtml(l){
   var sm=' style="width:14px;height:14px" ';
+  if(l.air)return '<a class="lnk fl" href="#food-'+encodeURIComponent('~')+'">'+ico('pin').replace('class="ic "','class="ic"'+sm)+esc(l.t)+'</a>';
   if(l.station)return '<a class="lnk fl" href="#food-'+encodeURIComponent('@'+l.station)+'">'+ico('pin').replace('class="ic "','class="ic"'+sm)+esc(l.t)+'</a>';
   if(l.food)return '<a class="lnk fl" href="#food-'+encodeURIComponent(l.food)+'">'+ico('pin').replace('class="ic "','class="ic"'+sm)+esc(l.t||('美食地圖：'+l.food))+'</a>';
   var u=l.shop?shopUrl(l.shop):l.u;if(!u)return '';
@@ -652,19 +731,21 @@ function route(){
   var m=h.match(/^itinerary(?:-d([1-5]))?$/);
   if(m){page='itinerary';if(m[1])curDay=+m[1]}
   else if(h==='flights')page=h;
-  else{var fm=decodeURIComponent(h).match(/^food(?:-(.+))?$/);if(fm){page='food';if(fm[1]){if(fm[1].charAt(0)==='@'){foodStn=fm[1].slice(1);foodCat='全部'}else{foodCat=FCATS.indexOf(fm[1])>=0?fm[1]:'全部';foodStn='全部'}}}}
+  else if(/^shop(-[01])?$/.test(h)){page='shop';if(h==='shop-1')shopSel=1;else if(h==='shop-0')shopSel=0}
+  else{var fm=decodeURIComponent(h).match(/^food(?:-(.+))?$/);if(fm){page='food';if(fm[1]){foodScope='city';if(fm[1].charAt(0)==='~'){foodScope='airport';aCat='全部';aLoc='全部';aSec='全部'}else if(fm[1].charAt(0)==='@'){foodStn=fm[1].slice(1);foodCat='全部'}else{foodCat=FCATS.indexOf(fm[1])>=0?fm[1]:'全部';foodStn='全部'}}}}
   PAGES.forEach(function(p){$('#p-'+p[0]).hidden=p[0]!==page});
   $$('#tabs a').forEach(function(a){if(a.dataset.p===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#dayStrip').hidden=page!=='itinerary';
   if(page==='itinerary'){renderDays();renderDay()}
   if(page==='food')renderFood();
+  if(page==='shop')renderShop();
   if(route.last!==page){var top=$('.stick').offsetTop;if(window.scrollY>top)window.scrollTo(0,top);route.last=page}
 }
 window.addEventListener('hashchange',route);
 
 /* ---------- itinerary ---------- */
 function renderDays(){
-  $('#days').innerHTML=DAYS.map(function(d){return '<button class="dbtn" type="button" data-d="'+d.n+'" aria-current="'+(d.n===curDay)+'"><small>DAY '+d.n+'</small><span class="pt"></span><b>'+d.md+' '+d.dow+'</b><i>'+esc(d.short)+'</i></button>'}).join('');
+  $('#days').innerHTML=DAYS.map(function(d){return '<button class="dbtn" type="button" data-d="'+d.n+'" aria-current="'+(d.n===curDay)+'"><small>第'+CN[d.n-1]+'天</small><span class="pt"></span><b>'+d.md+'('+d.dow+')</b><i>'+esc(d.short)+'</i></button>'}).join('');
 }
 $('#days').addEventListener('click',function(e){
   var b=e.target.closest('.dbtn');if(!b)return;
@@ -675,7 +756,7 @@ $('#days').addEventListener('click',function(e){
 });
 function renderDay(){
   var d=DAYS[curDay-1];var h='';
-  h+='<div class="dayhead"><p class="eb">DAY '+d.n+' · 2027/'+d.md+' ('+d.dow+')</p><h2>'+esc(d.title)+'</h2></div>';
+  h+='<div class="dayhead"><p class="eb">第'+CN[d.n-1]+'天 · 2027/'+d.md+'('+d.dow+')</p><h2>'+esc(d.title)+'</h2></div>';
   var facts=(d.facts||[]).map(function(f){return '<span class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</span>'});
   if(d.eat){facts.push('<span class="fact"><b>午</b>'+esc(d.eat.l)+'</span>');if(d.eat.d)facts.push('<span class="fact"><b>晚</b>'+esc(d.eat.d)+'</span>')}
   h+='<div class="facts">'+facts.join('')+'</div>';
@@ -693,7 +774,7 @@ function renderDay(){
   if(d.lodge){h+='<div class="lodge"><div><span>今晚住宿</span><br><b>'+HOTEL+'</b></div><a class="lnk" href="'+esc(MAP(HOTEL))+'" target="_blank" rel="noopener noreferrer">地圖</a></div>'}
   else{h+='<div class="lodge"><div><span>住宿</span><br><b>當天退房，搭 BR115 返台</b></div></div>'}
   if(d.guide){
-    h+=shopHtml();
+    h+='<div class="links" style="margin-top:14px"><a class="lnk fl" href="#shop">'+ico('bag')+'購物指南：位置圖與樓層</a></div>';
   }
   $('#dayPanel').innerHTML=h;
 }
