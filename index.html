@@ -55,8 +55,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* sticky nav */
 .stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 .tabs{background:var(--night)}
-.tabs .in{display:grid;grid-template-columns:repeat(4,1fr)}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px 9px;color:var(--night-dim);text-decoration:none;font-size:14px;font-weight:500;border-bottom:3px solid transparent;min-width:0;white-space:nowrap}
+.tabs .in{display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px 9px;color:var(--night-dim);text-decoration:none;font-size:13.5px;font-weight:500;border-bottom:3px solid transparent;min-width:0;white-space:nowrap}
 .tabs a[aria-current="page"]{color:#fff;border-bottom-color:var(--amber);font-weight:700}
 @media (min-width:640px){.tabs a{flex-direction:row;justify-content:center;gap:8px;font-size:16px;padding:13px 4px 11px}}
 .days{background:var(--surface);border-bottom:1px solid var(--line)}
@@ -205,6 +205,33 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .shopitem.hl{box-shadow:0 0 0 3px var(--amber);background:var(--amber-soft)}
 .sm-up{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;font-size:12px;padding:2px 10px;cursor:pointer}
 .sm-up:active{background:var(--ice-soft)}
+.lgtots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.lgtot{display:flex;flex-direction:column;gap:2px;padding:14px 16px}
+.lgtot b{font-family:var(--f-d);font-size:28px;line-height:1.2}
+.lgform{margin-bottom:14px}
+.lgrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lgrow.one{grid-template-columns:1fr}
+.lgamt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.seg.lgcur{margin:0;padding:3px;border-radius:12px;grid-template-columns:auto auto}
+.seg.lgcur .fbtn{padding:7px 12px;font-size:14px}
+.lgact{display:flex;gap:10px;margin-top:14px}
+.lgstat{margin-bottom:14px}
+.lgbar{margin-top:8px}
+.lgbar-h{display:flex;justify-content:space-between;font-size:14.5px}
+.lgbar-t{height:8px;border-radius:99px;background:var(--ice-soft);margin-top:4px;overflow:hidden}
+.lgbar-t i{display:block;height:100%;background:var(--amber);border-radius:99px}
+.lgp{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.lgp:first-of-type{border-top:0}
+.lgd{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+.lgd.p{background:var(--ice-soft);color:var(--ice-ink)}
+.lgd.m{background:var(--amber-soft);color:var(--amber-ink)}
+.lgd.z{background:var(--surface2);color:var(--ink2)}
+.lgitem{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.lgi-m{display:flex;flex-direction:column;min-width:0}
+.lgi-m b{overflow-wrap:anywhere}
+.lgi-a{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.lgi-b{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+@media (max-width:380px){.lgrow{grid-template-columns:1fr}}
 .shoplist{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .shopitem{border:1px solid var(--line);border-left-width:6px;border-radius:10px;padding:10px 12px;background:var(--bg)}
 .shopitem h4{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
@@ -458,6 +485,34 @@ details.gd[open] summary::after{content:"－"}
     <div id="shopBody"></div>
   </section>
 
+  <!-- 5 ledger -->
+  <section class="page" id="p-ledger" hidden>
+    <div class="pt-h"><p class="eb">Shared ledger</p><h2>記帳</h2><p class="small muted" id="lgStatus"></p></div>
+    <div id="lgGate"></div>
+    <div id="lgMain" hidden>
+      <div id="lgSum"></div>
+      <div class="card lgform" id="lgFormCard">
+        <h3 class="sec" style="margin:0 0 10px;font-size:17px" id="lgFormTitle">新增一筆</h3>
+        <form id="lgForm" autocomplete="off">
+          <div class="lgrow">
+            <label class="field"><span>日期</span><input type="date" id="lgDate" required></label>
+            <label class="field"><span>付款人</span><select id="lgPayer" required></select></label>
+          </div>
+          <label class="field" style="margin-top:10px"><span>項目</span><input type="text" id="lgItem" maxlength="100" placeholder="例如：拉麵、地鐵票" required></label>
+          <div class="lgrow one" style="margin-top:10px">
+            <label class="field"><span>分類（可自行輸入）</span><input type="text" id="lgCat" list="lgCats" maxlength="30" placeholder="餐飲" required><datalist id="lgCats"></datalist></label>
+            <div class="field"><span>金額與幣別</span><div class="lgamt"><input type="number" id="lgAmt" inputmode="decimal" min="0" step="any" placeholder="0" required><div class="seg lgcur" id="lgCur"><button type="button" class="fbtn" data-c="JPY" aria-pressed="true">JPY</button><button type="button" class="fbtn" data-c="TWD" aria-pressed="false">TWD</button></div></div></div>
+          </div>
+          <div class="lgact"><button class="btn pri" type="submit" id="lgSave">新增</button><button class="btn" type="button" id="lgCancel" hidden>取消編輯</button></div>
+        </form>
+      </div>
+      <div id="lgStats"></div>
+      <h3 class="sec">全部明細 <span class="small muted" id="lgCnt"></span></h3>
+      <div id="lgList"></div>
+      <p class="small muted" style="margin-top:14px"><a href="#ledger" id="lgReset" style="color:inherit">重新輸入口令</a></p>
+    </div>
+  </section>
+
   <!-- 3 food -->
   <section class="page" id="p-food" hidden>
     <div class="pt-h"><p class="eb">Food map</p><h2>美食地圖</h2></div>
@@ -655,6 +710,100 @@ function shopGo(el){
 $('#shopBody').addEventListener('click',function(e){var g=e.target.closest('.sm-hit');if(g)shopGo(g);var up=e.target.closest('.sm-up');if(up){var m=$('.shopmap');if(m){var sh=$('.stick');window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+window.scrollY-(sh?sh.offsetHeight:0)-12),behavior:'smooth'})}}});
 $('#shopBody').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var g=e.target.closest('.sm-hit');if(g){e.preventDefault();shopGo(g)}});
 $('#shopBtns').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;shopSel=+b.dataset.i;renderShop()});
+/* ---------- ledger (Google Apps Script 後端) ---------- */
+var LEDGER_URL='https://script.google.com/macros/s/AKfycbxdxHV0ShQewtp_runbAPpWlYJusTCBHcJRku02Ufc2zp3_2rR1y-reDVsrxKgVdLrAvQ/exec';
+var LG={rows:[],pass:'',cur:'JPY',editId:'',busy:false,timer:0,built:false,synced:''};
+var LPEOPLE=['婷','芳','盛'],LCATS=['餐飲','交通','購物','門票','住宿','其他'];
+try{LG.pass=localStorage.getItem('lgpass')||''}catch(e){}
+function lgFmt(n,c){var v=Math.round(n*100)/100;var t=(c==='JPY'?Math.round(v):v).toLocaleString('en-US',{maximumFractionDigits:c==='JPY'?0:2});return (c==='JPY'?'¥':'NT$')+t}
+function lgCall(payload){
+  return fetch(LEDGER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({pass:LG.pass},payload))})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.ok&&j.error==='bad_pass'){LG.pass='';try{localStorage.removeItem('lgpass')}catch(e){}ledgerEnter();throw new Error('口令不對，請重新輸入')}
+      if(j.rows){LG.rows=j.rows;var d=new Date();LG.synced=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);lgRender()}
+      if(!j.ok)throw new Error(j.error==='not_found'?'這筆已被刪除，已更新清單':'儲存失敗：'+j.error);
+      return j});
+}
+function lgStatus(t,bad){var e=$('#lgStatus');e.textContent=t;e.style.color=bad?'var(--danger)':''}
+function lgSync(){
+  if(LG.busy||!LG.pass)return Promise.resolve();
+  return lgCall({action:'list'}).then(function(){lgStatus('已同步 '+LG.synced+'（每 10 秒自動更新）')}).catch(function(e){lgStatus('連線失敗：'+e.message+'，稍後自動重試',true)});
+}
+function ledgerStop(){clearInterval(LG.timer);LG.timer=0}
+function ledgerEnter(){
+  var gate=$('#lgGate'),main=$('#lgMain');
+  ledgerStop();
+  if(!LEDGER_URL){main.hidden=true;gate.innerHTML='<div class="card"><p class="eb">尚未連接</p><p class="small">記帳還沒有連到 Google 試算表，請先完成設定。</p></div>';return}
+  if(!LG.pass){
+    main.hidden=true;
+    gate.innerHTML='<div class="card"><p class="eb">口令</p><p class="small" style="margin-bottom:10px">輸入旅行群組的記帳口令，這支手機只需要輸入一次。</p><form id="lgPassForm" class="lgrow"><input type="password" id="lgPassIn" placeholder="口令" autocomplete="off" required><button class="btn pri" type="submit">進入</button></form></div>';
+    $('#lgPassForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#lgPassIn').value.trim();if(!v)return;LG.pass=v;lgStatus('驗證中…');lgCall({action:'list'}).then(function(){try{localStorage.setItem('lgpass',v)}catch(x){}ledgerEnter()}).catch(function(er){LG.pass='';lgStatus(er.message,true)})});
+    return}
+  gate.innerHTML='';main.hidden=false;
+  lgBuild();lgRender();lgStatus('同步中…');
+  lgSync();
+  LG.timer=setInterval(function(){if(!document.hidden)lgSync()},10000);
+}
+function lgBuild(){
+  if(LG.built)return;LG.built=true;
+  $('#lgPayer').innerHTML=LPEOPLE.map(function(n){return '<option>'+esc(n)+'</option>'}).join('');
+  $('#lgDate').value=lgToday();
+  $('#lgCur').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;lgSetCur(b.dataset.c)});
+  $('#lgCancel').addEventListener('click',lgResetForm);
+  $('#lgReset').addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('lgpass')}catch(x){}LG.pass='';ledgerEnter()});
+  $('#lgForm').addEventListener('submit',function(e){
+    e.preventDefault();if(LG.busy)return;
+    var row={id:LG.editId,date:$('#lgDate').value,item:$('#lgItem').value.trim(),category:$('#lgCat').value.trim(),amount:parseFloat($('#lgAmt').value),currency:LG.cur,payer:$('#lgPayer').value};
+    if(!row.item||!row.category||!(row.amount>0))return;
+    var btn=$('#lgSave');LG.busy=true;btn.disabled=true;btn.textContent='儲存中…';
+    var edit=!!LG.editId;
+    lgCall({action:edit?'update':'add',row:row}).then(function(){toast(edit?'已更新':'已新增');lgResetForm()}).catch(function(er){toast(er.message)}).then(function(){LG.busy=false;btn.disabled=false;lgBtnText()});
+  });
+  $('#lgList').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-a]');if(!b)return;var id=b.dataset.id;
+    var r=LG.rows.filter(function(x){return x.id===id})[0];if(!r)return;
+    if(b.dataset.a==='del'){
+      if(LG.busy||!confirm('刪除「'+r.item+'」'+lgFmt(r.amount,r.currency)+'？'))return;
+      LG.busy=true;lgCall({action:'delete',id:id}).then(function(){toast('已刪除')}).catch(function(er){toast(er.message)}).then(function(){LG.busy=false});
+    }else{
+      LG.editId=id;$('#lgDate').value=r.date;$('#lgPayer').value=r.payer;$('#lgItem').value=r.item;$('#lgCat').value=r.category;$('#lgAmt').value=r.amount;lgSetCur(r.currency);
+      $('#lgFormTitle').textContent='編輯這一筆';$('#lgCancel').hidden=false;lgBtnText();
+      $('#lgFormCard').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+}
+function lgToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function lgSetCur(c){LG.cur=c;$$('#lgCur .fbtn').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.c===c))})}
+function lgBtnText(){$('#lgSave').textContent=LG.editId?'更新':'新增'}
+function lgResetForm(){LG.editId='';var p=$('#lgPayer').value,d=$('#lgDate').value;$('#lgForm').reset();$('#lgPayer').value=p;$('#lgDate').value=d||lgToday();lgSetCur(LG.cur);$('#lgFormTitle').textContent='新增一筆';$('#lgCancel').hidden=true;lgBtnText()}
+function lgRender(){
+  if(!LG.built)return;
+  var rows=LG.rows.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.updatedAt<b.updatedAt?1:-1)});
+  var cats=LCATS.slice();LG.rows.forEach(function(r){if(cats.indexOf(r.category)<0)cats.push(r.category)});
+  $('#lgCats').innerHTML=cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('');
+  var curs=['JPY','TWD'].filter(function(c){return LG.rows.some(function(r){return r.currency===c})});
+  var sum='',stats='';
+  if(!curs.length)sum='<div class="card" style="margin-bottom:14px"><p class="small muted">還沒有任何花費，從下面新增第一筆吧。</p></div>';
+  curs.forEach(function(c){
+    var rs=LG.rows.filter(function(r){return r.currency===c}),tot=0,byCat={},paid={};
+    LPEOPLE.forEach(function(n){paid[n]=0});
+    rs.forEach(function(r){tot+=r.amount;byCat[r.category]=(byCat[r.category]||0)+r.amount;paid[r.payer]=(paid[r.payer]||0)+r.amount});
+    var names=LPEOPLE.slice();Object.keys(paid).forEach(function(n){if(names.indexOf(n)<0)names.push(n)});
+    var share=tot/names.length;
+    sum+='<div class="card lgtot"><span class="eb">'+c+' 總花費</span><b>'+lgFmt(tot,c)+'</b><span class="small muted">'+rs.length+' 筆・每人均分 '+lgFmt(share,c)+'</span></div>';
+    var catRows=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]}).map(function(k){var pc=byCat[k]/tot*100;return '<div class="lgbar"><div class="lgbar-h"><span>'+esc(k)+'</span><b>'+lgFmt(byCat[k],c)+'</b></div><div class="lgbar-t"><i style="width:'+pc.toFixed(1)+'%"></i></div></div>'}).join('');
+    var ppl=names.map(function(n){var d=paid[n]-share,rd=Math.round(d*100)/100;var tag=Math.abs(d)<0.5?'<span class="lgd z">剛好</span>':d>0?'<span class="lgd p">多付 '+lgFmt(d,c)+'</span>':'<span class="lgd m">少付 '+lgFmt(-d,c)+'</span>';return '<div class="lgp"><span>'+esc(n)+'</span><span class="small muted">已付 '+lgFmt(paid[n],c)+'</span>'+tag+'</div>'}).join('');
+    var cr=[],db=[];names.forEach(function(n){var d=paid[n]-share;if(d>0.5)cr.push([n,d]);else if(d<-0.5)db.push([n,-d])});
+    var pay=[],i=0,j=0;while(i<db.length&&j<cr.length){var m=Math.min(db[i][1],cr[j][1]);pay.push(esc(db[i][0])+' → '+esc(cr[j][0])+'　'+lgFmt(m,c));db[i][1]-=m;cr[j][1]-=m;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++}
+    stats+='<div class="card lgstat"><h3 class="sec" style="margin:0 0 10px;font-size:17px">'+c+' 統計</h3><p class="eb">分類</p>'+catRows+'<p class="eb" style="margin-top:14px">每人已付與均分差額</p>'+ppl+(pay.length?'<p class="eb" style="margin-top:14px">結算建議</p><div class="small">'+pay.join('<br>')+'</div>':'')+'</div>';
+  });
+  $('#lgSum').innerHTML=sum?'<div class="lgtots">'+sum+'</div>':'';
+  if(!curs.length)$('#lgSum').innerHTML=sum;
+  $('#lgStats').innerHTML=stats;
+  $('#lgCnt').textContent=rows.length?'（'+rows.length+' 筆）':'';
+  $('#lgList').innerHTML=rows.length?rows.map(function(r){return '<div class="lgitem"><div class="lgi-m"><b>'+esc(r.item)+'</b><span class="small muted">'+esc(r.date.slice(5).replace('-','/'))+'・'+esc(r.category)+'・'+esc(r.payer)+' 付</span></div><div class="lgi-a">'+lgFmt(r.amount,r.currency)+'</div><div class="lgi-b"><button class="btn sm" type="button" data-a="edit" data-id="'+esc(r.id)+'">編輯</button><button class="btn sm dng" type="button" data-a="del" data-id="'+esc(r.id)+'">刪除</button></div></div>'}).join(''):'<p class="small muted">目前沒有明細。</p>';
+}
+
 /* ---------- toast ---------- */
 var toastT;
 function toast(msg){
@@ -732,7 +881,7 @@ bindFood('#aCats','#dACat','data-ac','aCat');bindFood('#aLocs','#dALoc','data-al
 $('#scopeBtns').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;foodScope=b.dataset.sc;renderFood()});
 
 /* ---------- nav / router ---------- */
-var PAGES=[['flights','航班住宿','plane'],['itinerary','每日行程','route'],['food','美食地圖','pin'],['shop','購物指南','bag']];
+var PAGES=[['flights','航班住宿','plane'],['itinerary','每日行程','route'],['food','美食地圖','pin'],['shop','購物指南','bag'],['ledger','記帳','wallet']];
 var curDay=1,CN=['一','二','三','四','五'],shopSel=0;
 (function(){
   var t=todayISO();DAYS.forEach(function(d){if(d.date===t)curDay=d.n});
@@ -753,7 +902,7 @@ function route(){
   var h=(location.hash||'#flights').slice(1);var page='flights';
   var m=h.match(/^itinerary(?:-d([1-5]))?$/);
   if(m){page='itinerary';if(m[1])curDay=+m[1]}
-  else if(h==='flights')page=h;
+  else if(h==='flights'||h==='ledger')page=h;
   else if(/^shop(-[01])?$/.test(h)){page='shop';if(h==='shop-1')shopSel=1;else if(h==='shop-0')shopSel=0}
   else{var fm=decodeURIComponent(h).match(/^food(?:-(.+))?$/);if(fm){page='food';if(fm[1]){foodScope='city';if(fm[1].charAt(0)==='~'){foodScope='airport';aCat='全部';aLoc='全部';aSec='全部'}else if(fm[1].charAt(0)==='@'){foodStn=fm[1].slice(1);foodCat='全部'}else{foodCat=FCATS.indexOf(fm[1])>=0?fm[1]:'全部';foodStn='全部'}}}}
   PAGES.forEach(function(p){$('#p-'+p[0]).hidden=p[0]!==page});
@@ -762,6 +911,7 @@ function route(){
   if(page==='itinerary'){renderDays();renderDay()}
   if(page==='food')renderFood();
   if(page==='shop')renderShop();
+  if(page==='ledger')ledgerEnter();else ledgerStop();
   if(route.last!==page){var top=$('.stick').offsetTop;if(window.scrollY>top)window.scrollTo(0,top);route.last=page}
 }
 window.addEventListener('hashchange',route);
