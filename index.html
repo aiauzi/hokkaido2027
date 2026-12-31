@@ -227,7 +227,9 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .pay{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;margin-bottom:8px;font-size:16px}
 .pay b{font-variant-numeric:tabular-nums;margin-left:auto;font-size:18px}
 .pay .arr{color:var(--amber-ink);font-weight:700;font-size:14px}
-.how{margin-top:12px;font-size:14px;color:var(--ink2);background:var(--surface2);border-radius:12px;padding:12px 16px}
+.how{margin-top:10px;font-size:13px;line-height:1.5;color:var(--ink2);background:var(--surface2);border-radius:10px;padding:8px 12px}
+.how>b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.how p{margin:1px 0}
 .how ol{margin:6px 0 0 18px;display:grid;gap:3px}
 .ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;background:var(--surface);border:1px solid var(--line);border-left-width:9px;border-radius:12px;padding:11px 14px;margin-bottom:8px;align-items:start}
 .ex.inc{border-left-color:var(--ok)}
@@ -506,7 +508,7 @@ details.gd[open] summary::after{content:"－"}
 
       <h3 class="sec" id="lgFormTitle">新增一筆</h3>
       <form class="card" id="lgForm" autocomplete="off">
-        <div class="seg lgtype" id="lgType" role="group" aria-label="類型"><button type="button" class="fbtn" data-t="exp" aria-pressed="true">支出</button><button type="button" class="fbtn" data-t="inc" aria-pressed="false">收入</button></div>
+        <div class="seg lgtype" id="lgType" role="group" aria-label="類型"><button type="button" class="fbtn" data-t="exp" aria-pressed="true">支出</button><button type="button" class="fbtn" data-t="inc" aria-pressed="false">公費</button></div>
         <div class="formgrid">
           <label class="field"><span>日期</span><input id="lgDate" type="date" required></label>
           <label class="field wide"><span id="lgItemL">項目</span><input id="lgItem" type="text" maxlength="100" placeholder="例如：三角市場 海鮮丼"></label>
@@ -750,7 +752,7 @@ function lgEq(a,c){return c==='TWD'?a:a*lgRate()}
 function lgCall(payload){
   return fetch(LEDGER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({pass:LG.pass},payload))})
     .then(function(r){return r.json()}).then(function(j){
-      if(!j.ok&&j.error==='bad_pass'){LG.pass='';try{localStorage.removeItem('lgpass')}catch(e){}ledgerEnter();throw new Error('通關密碼不對，再想想～')}
+      if(!j.ok&&j.error==='bad_pass'){LG.pass='';try{localStorage.removeItem('lgpass')}catch(e){}ledgerEnter();throw new Error('TRY AGAIN!')}
       if(j.rows){LG.rows=j.rows.map(lgNorm);LG.cfg=j.cfg||LG.cfg;var d=new Date();LG.synced=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);lgRender()}
       if(!j.ok)throw new Error(j.error==='not_found'?'這筆已被刪除，已更新清單':'儲存失敗：'+j.error);
       return j});
@@ -767,7 +769,7 @@ function ledgerEnter(){
   if(!LEDGER_URL){main.hidden=true;gate.innerHTML='<div class="card"><p class="eb">尚未連接</p><p class="small">記帳還沒有連到 Google 試算表，請先完成設定。</p></div>';return}
   if(!LG.pass){
     main.hidden=true;
-    gate.innerHTML='<div class="card"><p class="eb">記帳重地・閒人免進</p><p class="small" style="margin-bottom:10px">想偷看大家的荷包？請先輸入「通關密碼」。這支手機只需要闖關一次。</p><form id="lgPassForm" class="addrow"><input type="password" id="lgPassIn" placeholder="通關密碼" autocomplete="off" required><button class="btn pri" type="submit">開門</button></form></div>';
+    gate.innerHTML='<div class="card"><p class="eb">記帳重地</p><p class="small" style="margin-bottom:10px">輸入「通關密碼」。這支手機只需要闖關一次。</p><form id="lgPassForm" class="addrow"><input type="password" id="lgPassIn" placeholder="通關密碼" autocomplete="off" required><button class="btn pri" type="submit">進入</button></form></div>';
     $('#lgPassForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#lgPassIn').value.trim();if(!v)return;LG.pass=v;lgStatus('驗證中…');lgCall({action:'list'}).then(function(){try{localStorage.setItem('lgpass',v)}catch(x){}ledgerEnter()}).catch(function(er){LG.pass='';lgStatus(er.message,true)})});
     return}
   gate.innerHTML='';main.hidden=false;
@@ -846,7 +848,7 @@ function lgRender(){
   var potBal=I-potPaid;
   $('#lgSum').innerHTML='<div class="card hi"><span>總花費</span><b>'+lgFmt(E,'JPY')+'</b><span>共 '+exp.length+' 筆'+(rate?'・'+toT(E):'')+(skipT?'・另有 '+lgFmt(skipT,'TWD')+' 台幣紀錄，填匯率後計入':'')+'</span></div>'+
     '<div class="card"><span>公費收入</span><b>'+lgFmt(I,'JPY')+'</b><span>'+inc.length+' 筆'+(rate?'・'+toT(I):'')+'</span></div>'+
-    '<div class="card"><span>公費餘額</span><b class="'+(potBal<-0.5?'neg':'')+'">'+lgFmt(potBal,'JPY')+'</b><span>'+(potBal<-0.5?'公費不夠，要補':'收入 − 公費支付')+(rate?'・'+toT(potBal):'')+'</span></div>';
+    '<div class="card"><span>公費餘額</span><b class="'+(potBal<-0.5?'neg':'')+'">'+lgFmt(potBal,'JPY')+'</b><span>'+(potBal<-0.5?'公費不夠':'收入 − 公費支付')+(rate?'・'+toT(potBal):'')+'</span></div>';
   $('#lgNotice').innerHTML='';
   /* settlement */
   var names=LPEOPLE.slice();Object.keys(paid).concat(Object.keys(cont)).forEach(function(n){if(n!==POT&&names.indexOf(n)<0)names.push(n)});
@@ -856,7 +858,7 @@ function lgRender(){
   var pay=[],i=0,j=0;while(i<db.length&&j<cr.length){var m=Math.min(db[i][1],cr[j][1]);pay.push([db[i][0],cr[j][0],m]);db[i][1]-=m;cr[j][1]-=m;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++}
   $('#lgSettle').innerHTML=!rows.length?'<div class="empty">還沒有資料。</div>':
     (pay.length?pay.map(function(p){return '<div class="pay"><span>'+esc(p[0])+'</span><span class="arr">轉給</span><span>'+esc(p[1])+'</span><b>'+lgFmt(p[2],'JPY')+(rate?'<br><small class="muted">'+toT(p[2])+'</small>':'')+'</b></div>'}).join(''):'<div class="empty">目前不需要轉帳，大家都剛好。</div>')+
-    '<div class="how"><b>怎麼算</b><ol><li>每人應分攤 ＝ 總花費 ÷ '+names.length+' 人 ＝ '+lgFmt(share,'JPY')+'。</li><li>每人已出 ＝ 繳的公費 ＋ 自己墊付的錢。</li><li>已出 − 應分攤：正數是多出的錢，可收回；負數是不夠，要補。</li><li>「'+esc(holder)+'」手上還留著公費現金 '+lgFmt(potBal,'JPY')+'，那是大家的錢，要從他的結果扣掉。</li></ol></div>';
+    '<div class="how"><b>怎麼算</b><p>① 應分攤 ＝ 總花費 ÷ '+names.length+' 人 ＝ '+lgFmt(share,'JPY')+'</p><p>② 已出 ＝ 繳的公費 ＋ 自己墊付的錢</p><p>③ 已出 − 應分攤：正數是<b class="pos">可拿回的錢</b>，負數是<b class="neg">要給的錢</b></p><p>④ 「'+esc(holder)+'」手上還有公費現金 '+lgFmt(potBal,'JPY')+'（大家的錢），要從他的結果扣掉</p></div>';
   /* people cards */
   $('#lgPeople').innerHTML=names.map(function(n){var v=net[n],isH=n===holder;
     return '<div class="card"><h4>'+esc(n)+(isH?' <span class="cat">保管公費</span>':'')+'</h4>'+
@@ -865,14 +867,14 @@ function lgRender(){
       '<div class="ln"><span>已出合計</span><span>'+lgFmt(out[n],'JPY')+'</span></div>'+
       '<div class="ln"><span>應分攤</span><span>−'+lgFmt(share,'JPY')+'</span></div>'+
       (isH?'<div class="ln"><span>手上剩的公費現金</span><span>−'+lgFmt(potBal,'JPY')+'</span></div>':'')+
-      '<div class="ln res"><span>結果</span>'+(Math.abs(v)<0.5?'<span>剛好</span>':v>0?'<span class="pos">可收回 '+lgFmt(v,'JPY')+'</span>':'<span class="neg">要補 '+lgFmt(-v,'JPY')+'</span>')+'</div>'+
+      '<div class="ln res"><span>結果</span>'+(Math.abs(v)<0.5?'<span>剛好</span>':v>0?'<span class="pos">可拿回 '+lgFmt(v,'JPY')+'</span>':'<span class="neg">要給 '+lgFmt(-v,'JPY')+'</span>')+'</div>'+
       (rate&&Math.abs(v)>=0.5?'<div class="ln" style="justify-content:flex-end"><small class="muted">'+toT(Math.abs(v))+'</small></div>':'')+'</div>'}).join('');
   /* categories */
   var byCat={},mx=0;exp.forEach(function(r){byCat[r.category]=(byCat[r.category]||0)+toJ(r.amount,r.currency)});
   var keys=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});keys.forEach(function(k){mx=Math.max(mx,byCat[k])});
   $('#lgCatStat').innerHTML=keys.length?keys.map(function(k){return '<div class="bar"><span>'+esc(k)+'</span><span class="tr2"><i style="width:'+(mx?(byCat[k]/mx*100).toFixed(1):0)+'%"></i></span><span>'+lgFmt(byCat[k],'JPY')+'</span></div>'}).join(''):'<p class="small muted">還沒有資料。</p>';
   /* list */
-  var sorted=rows.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.updatedAt<b.updatedAt?1:-1)});
+  var sorted=rows.slice().reverse();
   var fp=LG.fp||'全部',shown=sorted.filter(function(r){return fp==='全部'||r.payer===fp});
   var who=[POT].concat(LPEOPLE);sorted.forEach(function(r){if(who.indexOf(r.payer)<0)who.push(r.payer)});
   $('#lgFilter').innerHTML=['全部'].concat(who).map(function(n){return '<button type="button" class="fbtn" data-p="'+esc(n)+'" aria-pressed="'+(n===fp)+'">'+esc(n)+'</button>'}).join('');
