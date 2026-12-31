@@ -226,7 +226,9 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .neg{color:var(--danger);font-weight:700}
 .pay{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;margin-bottom:8px;font-size:16px}
 .pay b{font-variant-numeric:tabular-nums;margin-left:auto;font-size:18px}
-.pay .arr{color:var(--amber-ink);font-weight:700}
+.pay .arr{color:var(--amber-ink);font-weight:700;font-size:14px}
+.how{margin-top:12px;font-size:14px;color:var(--ink2);background:var(--surface2);border-radius:12px;padding:12px 16px}
+.how ol{margin:6px 0 0 18px;display:grid;gap:3px}
 .ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;align-items:center}
 .ex .t1{font-weight:700;overflow-wrap:anywhere}
 .ex .t2{font-size:13.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
@@ -501,11 +503,11 @@ details.gd[open] summary::after{content:"－"}
 
       <h3 class="sec" id="lgFormTitle">新增一筆</h3>
       <form class="card" id="lgForm" autocomplete="off">
-        <div class="seg lgtype" id="lgType" role="group" aria-label="類型"><button type="button" class="fbtn" data-t="exp" aria-pressed="true">支出</button><button type="button" class="fbtn" data-t="inc" aria-pressed="false">收入（繳公費）</button></div>
+        <div class="seg lgtype" id="lgType" role="group" aria-label="類型"><button type="button" class="fbtn" data-t="exp" aria-pressed="true">支出</button><button type="button" class="fbtn" data-t="inc" aria-pressed="false">收入</button></div>
         <div class="formgrid">
-          <label class="field"><span>日期</span><input id="lgDate" type="date" required></label>
-          <label class="field wide"><span id="lgItemL">項目</span><input id="lgItem" type="text" maxlength="100" placeholder="例如：三角市場 海鮮丼"></label>
-          <label class="field" id="lgCatW"><span>分類（可自行輸入）</span><input id="lgCat" type="text" list="lgCats" maxlength="30" placeholder="餐飲"><datalist id="lgCats"></datalist></label>
+                    <label class="field wide"><span id="lgItemL">項目</span><input id="lgItem" type="text" maxlength="100" placeholder="例如：三角市場 海鮮丼"></label>
+          <label class="field" id="lgCatW"><span>分類</span><select id="lgCat"></select></label>
+          <label class="field" id="lgCatCW" hidden><span>自訂分類</span><input id="lgCatC" type="text" maxlength="30" placeholder="例如：泡湯"></label>
           <label class="field"><span>金額</span><input id="lgAmt" type="number" inputmode="decimal" min="0" step="any" required></label>
           <label class="field"><span>幣別</span><select id="lgCur"><option>JPY</option><option>TWD</option></select></label>
           <label class="field"><span id="lgPayerL">誰付款</span><select id="lgPayer"></select></label>
@@ -515,18 +517,18 @@ details.gd[open] summary::after{content:"－"}
 
       <details class="gd" id="lgSet"><summary>匯率與公費設定</summary>
         <div class="gd-b">
-          <label class="field"><span>1 JPY 折合 TWD</span><input id="lgRate" type="number" inputmode="decimal" step="any" min="0" placeholder="例如：0.21"></label>
+          <label class="field"><span>1 JPY 折合 TWD（台幣紀錄與參考換算用）</span><input id="lgRate" type="number" inputmode="decimal" step="any" min="0" placeholder="例如：0.21"></label>
           <label class="field"><span>公費保管人（手上有公費現金的人）</span><select id="lgHolder"></select></label>
           <div style="grid-column:1/-1"><button class="btn pri" type="button" id="lgSetSave">儲存設定</button><p class="small muted" style="margin-top:8px">設定會同步給所有人。結算都換算成台幣計算。</p></div>
         </div>
       </details>
 
+      <h3 class="sec">分類統計</h3>
+      <div class="card" id="lgCatStat"></div>
       <h3 class="sec">結算：誰要轉帳給誰</h3>
       <div id="lgSettle"></div>
       <h3 class="sec">誰付了多少</h3>
       <div class="people" id="lgPeople"></div>
-      <h3 class="sec">分類統計</h3>
-      <div class="card" id="lgCatStat"></div>
       <h3 class="sec">明細 <span class="small muted" id="lgCnt"></span></h3>
       <div id="lgList"></div>
       <p class="small muted" style="margin-top:14px"><a href="#ledger" id="lgReset" style="color:inherit">重新輸入口令</a></p>
@@ -770,7 +772,7 @@ function lgToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth(
 function lgSetType(t){
   LG.type=t;$$('#lgType .fbtn').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))});
   var inc=t==='inc',cur=$('#lgPayer').value;
-  $('#lgCatW').hidden=inc;$('#lgCat').required=!inc;$('#lgItem').required=!inc;
+  $('#lgCatW').hidden=inc;$('#lgCatCW').hidden=inc||$('#lgCat').value!=='__new';$('#lgItem').required=!inc;
   $('#lgItemL').textContent=inc?'備註（選填）':'項目';$('#lgPayerL').textContent=inc?'誰繳公費':'誰付款';
   $('#lgItem').placeholder=inc?'例如：第一次繳公費':'例如：三角市場 海鮮丼';
   var opts=LPEOPLE.slice();if(!inc)opts.push(POT);
@@ -778,11 +780,18 @@ function lgSetType(t){
   if(opts.indexOf(cur)>=0)$('#lgPayer').value=cur;
 }
 function lgBtnText(){$('#lgSave').textContent=LG.editId?'更新':'新增'}
-function lgResetForm(){LG.editId='';var p=$('#lgPayer').value,d=$('#lgDate').value,c=$('#lgCur').value;$('#lgForm').reset();$('#lgDate').value=d||lgToday();$('#lgCur').value=c;lgSetType(LG.type);if($('#lgPayer').querySelector('option[value="'+p+'"]')||$$('#lgPayer option').some(function(o){return o.value===p}))$('#lgPayer').value=p;$('#lgFormTitle').textContent='新增一筆';$('#lgCancel').hidden=true;lgBtnText()}
+function lgFillCats(sel){
+  var cats=LCATS.slice();LG.rows.forEach(function(r){if(r.type!=='inc'&&r.category&&cats.indexOf(r.category)<0)cats.push(r.category)});
+  var cur=sel||$('#lgCat').value;
+  $('#lgCat').innerHTML=cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'<option value="__new">＋ 自行輸入…</option>';
+  if(cur&&$$('#lgCat option').some(function(o){return o.value===cur}))$('#lgCat').value=cur;
+}
+function lgResetForm(){LG.editId='';LG.editDate='';var p=$('#lgPayer').value,c=$('#lgCur').value;$('#lgForm').reset();$('#lgCur').value=c;lgFillCats();$('#lgCatCW').hidden=true;lgSetType(LG.type);if($('#lgPayer').querySelector('option[value="'+p+'"]')||$$('#lgPayer option').some(function(o){return o.value===p}))$('#lgPayer').value=p;$('#lgFormTitle').textContent='新增一筆';$('#lgCancel').hidden=true;lgBtnText()}
 function lgBuild(){
   if(LG.built)return;LG.built=true;
   $('#lgHolder').innerHTML=LPEOPLE.map(function(n){return '<option>'+esc(n)+'</option>'}).join('');
-  $('#lgDate').value=lgToday();lgSetType('exp');
+  lgSetType('exp');lgFillCats();
+  $('#lgCat').addEventListener('change',function(){$('#lgCatCW').hidden=this.value!=='__new'||LG.type==='inc'});
   $('#lgType').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;lgSetType(b.dataset.t)});
   $('#lgCancel').addEventListener('click',lgResetForm);
   $('#lgReset').addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('lgpass')}catch(x){}LG.pass='';ledgerEnter()});
@@ -793,7 +802,8 @@ function lgBuild(){
   $('#lgForm').addEventListener('submit',function(e){
     e.preventDefault();if(LG.busy)return;
     var inc=LG.type==='inc';
-    var row={id:LG.editId,type:LG.type,date:$('#lgDate').value,item:$('#lgItem').value.trim()||(inc?'繳公費':''),category:inc?'公費收入':$('#lgCat').value.trim(),amount:parseFloat($('#lgAmt').value),currency:$('#lgCur').value,payer:$('#lgPayer').value};
+    var catV=$('#lgCat').value==='__new'?$('#lgCatC').value.trim():$('#lgCat').value;
+    var row={id:LG.editId,type:LG.type,date:LG.editId?LG.editDate:lgToday(),item:$('#lgItem').value.trim()||(inc?'繳公費':''),category:inc?'公費收入':catV,amount:parseFloat($('#lgAmt').value),currency:$('#lgCur').value,payer:$('#lgPayer').value};
     if(!row.item||!row.category||!(row.amount>0))return;
     var btn=$('#lgSave');LG.busy=true;btn.disabled=true;btn.textContent='儲存中…';
     var edit=!!LG.editId;
@@ -806,7 +816,7 @@ function lgBuild(){
       if(LG.busy||!confirm('刪除「'+r.item+'」'+lgFmt(r.amount,r.currency)+'？'))return;
       LG.busy=true;lgCall({action:'delete',id:id}).then(function(){toast('已刪除')}).catch(function(er){toast(er.message)}).then(function(){LG.busy=false});
     }else{
-      LG.editId=id;lgSetType(r.type==='inc'?'inc':'exp');$('#lgDate').value=r.date;$('#lgPayer').value=r.payer;$('#lgItem').value=r.type==='inc'&&r.item==='繳公費'?'':r.item;$('#lgCat').value=r.type==='inc'?'':r.category;$('#lgAmt').value=r.amount;$('#lgCur').value=r.currency;
+      LG.editId=id;LG.editDate=r.date;lgSetType(r.type==='inc'?'inc':'exp');$('#lgPayer').value=r.payer;$('#lgItem').value=r.type==='inc'&&r.item==='繳公費'?'':r.item;if(r.type!=='inc'){lgFillCats(r.category);if($('#lgCat').value!==r.category){$('#lgCat').value='__new';$('#lgCatC').value=r.category;$('#lgCatCW').hidden=false}}$('#lgAmt').value=r.amount;$('#lgCur').value=r.currency;
       $('#lgFormTitle').textContent='編輯這一筆';$('#lgCancel').hidden=false;lgBtnText();
       $('#lgForm').scrollIntoView({behavior:'smooth',block:'center'});
     }
@@ -815,54 +825,49 @@ function lgBuild(){
 function lgRender(){
   if(!LG.built)return;
   var rate=lgRate(),rows=LG.rows,exp=rows.filter(function(r){return r.type!=='inc'}),inc=rows.filter(function(r){return r.type==='inc'});
-  var hasJ=rows.some(function(r){return r.currency==='JPY'});
-  var needRate=hasJ&&!rate;
   if(document.activeElement!==$('#lgRate'))$('#lgRate').value=LG.cfg.rate||'';
   var holder=LG.cfg.holder||LPEOPLE[0];$('#lgHolder').value=holder;
-  var cats=LCATS.slice();exp.forEach(function(r){if(cats.indexOf(r.category)<0)cats.push(r.category)});
-  $('#lgCats').innerHTML=cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('');
-  /* totals */
-  var sumNat=function(list){var o={JPY:0,TWD:0};list.forEach(function(r){o[r.currency]+=r.amount});return o};
-  var nat=function(o){var t=[];if(o.JPY)t.push(lgFmt(o.JPY,'JPY'));if(o.TWD)t.push(lgFmt(o.TWD,'TWD'));return t.join(' + ')||'—'};
-  var eN=sumNat(exp),iN=sumNat(inc);
-  var E=eN.TWD+(rate?eN.JPY*rate:0),I=iN.TWD+(rate?iN.JPY*rate:0);
-  var potPaid=0,paid={},cont={};LPEOPLE.forEach(function(n){paid[n]=0;cont[n]=0});
-  exp.forEach(function(r){var v=lgEq(r.amount,r.currency);if(r.payer===POT)potPaid+=v;else paid[r.payer]=(paid[r.payer]||0)+v});
-  inc.forEach(function(r){cont[r.payer]=(cont[r.payer]||0)+lgEq(r.amount,r.currency)});
+  if(document.activeElement!==$('#lgCat'))lgFillCats();
+  /* 以日幣為主：台幣紀錄用匯率換成日幣，沒填匯率就先不計入 */
+  var toJ=function(a,c){return c==='JPY'?a:(rate?a/rate:0)};
+  var toT=function(j){return rate?'≈ '+lgFmt(j*rate,'TWD'):''};
+  var skipT=!rate?rows.filter(function(r){return r.currency==='TWD'}).reduce(function(t,r){return t+r.amount},0):0;
+  var E=0,I=0,potPaid=0,paid={},cont={};LPEOPLE.forEach(function(n){paid[n]=0;cont[n]=0});
+  exp.forEach(function(r){var v=toJ(r.amount,r.currency);E+=v;if(r.payer===POT)potPaid+=v;else paid[r.payer]=(paid[r.payer]||0)+v});
+  inc.forEach(function(r){var v=toJ(r.amount,r.currency);I+=v;cont[r.payer]=(cont[r.payer]||0)+v});
   var potBal=I-potPaid;
-  var big=needRate?nat(eN):lgFmt(E,'TWD');
-  $('#lgSum').innerHTML='<div class="card hi"><span>總花費'+(rate&&hasJ?'（折合台幣）':'')+'</span><b>'+big+'</b><span>共 '+exp.length+' 筆'+(rate&&(eN.JPY||eN.TWD)?'・'+nat(eN):'')+'</span></div>'+
-    '<div class="card"><span>公費收入</span><b>'+(needRate?nat(iN):lgFmt(I,'TWD'))+'</b><span>'+inc.length+' 筆</span></div>'+
-    '<div class="card"><span>公費餘額</span><b class="'+(!needRate&&potBal<-0.5?'neg':'')+'">'+(needRate?'—':lgFmt(potBal,'TWD'))+'</b><span>'+(needRate?'先設定匯率':(potBal<-0.5?'公費不夠，要補':'收入 − 公費支付'))+'</span></div>';
-  $('#lgNotice').innerHTML=needRate?'<div class="warn">有日圓的紀錄，請先在下方「匯率與公費設定」填入匯率，才能合併結算。</div>':'';
+  $('#lgSum').innerHTML='<div class="card hi"><span>總花費</span><b>'+lgFmt(E,'JPY')+'</b><span>共 '+exp.length+' 筆'+(rate?'・'+toT(E):'')+(skipT?'・另有 '+lgFmt(skipT,'TWD')+' 台幣紀錄，填匯率後計入':'')+'</span></div>'+
+    '<div class="card"><span>公費收入</span><b>'+lgFmt(I,'JPY')+'</b><span>'+inc.length+' 筆'+(rate?'・'+toT(I):'')+'</span></div>'+
+    '<div class="card"><span>公費餘額</span><b class="'+(potBal<-0.5?'neg':'')+'">'+lgFmt(potBal,'JPY')+'</b><span>'+(potBal<-0.5?'公費不夠，要補':'收入 − 公費支付')+(rate?'・'+toT(potBal):'')+'</span></div>';
+  $('#lgNotice').innerHTML='';
   /* settlement */
   var names=LPEOPLE.slice();Object.keys(paid).concat(Object.keys(cont)).forEach(function(n){if(n!==POT&&names.indexOf(n)<0)names.push(n)});
-  var share=E/names.length,net={};
-  names.forEach(function(n){net[n]=(cont[n]||0)+(paid[n]||0)-share-(n===holder?potBal:0)});
+  var share=E/names.length,out={},net={};
+  names.forEach(function(n){out[n]=(cont[n]||0)+(paid[n]||0);net[n]=out[n]-share-(n===holder?potBal:0)});
   var cr=[],db=[];names.forEach(function(n){if(net[n]>0.5)cr.push([n,net[n]]);else if(net[n]<-0.5)db.push([n,-net[n]])});
   var pay=[],i=0,j=0;while(i<db.length&&j<cr.length){var m=Math.min(db[i][1],cr[j][1]);pay.push([db[i][0],cr[j][0],m]);db[i][1]-=m;cr[j][1]-=m;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++}
-  var jp=function(v){return rate?'<small class="muted">≈ '+lgFmt(v/rate,'JPY')+'</small>':''};
-  $('#lgSettle').innerHTML=needRate?'<div class="empty">設定匯率後，這裡會顯示誰要轉帳給誰。</div>':
-    (!rows.length?'<div class="empty">還沒有資料。</div>':
-    (pay.length?pay.map(function(p){return '<div class="pay"><span>'+esc(p[0])+'</span><span class="arr">→</span><span>'+esc(p[1])+'</span><b>'+lgFmt(p[2],'TWD')+(rate&&hasJ?'<br>'+jp(p[2]):'')+'</b></div>'}).join(''):'<div class="empty">目前不需要轉帳，大家都剛好。</div>')+
-    '<p class="small muted" style="margin-top:8px">算法：每人應分攤 = 總花費 ÷ '+names.length+' 人（'+lgFmt(share,'TWD')+'）。已繳公費加上自己墊付的，超過應分攤就是多付，可收回；「'+esc(holder)+'」手上的公費餘額也算在他身上，要退給大家。</p>');
+  $('#lgSettle').innerHTML=!rows.length?'<div class="empty">還沒有資料。</div>':
+    (pay.length?pay.map(function(p){return '<div class="pay"><span>'+esc(p[0])+'</span><span class="arr">轉給</span><span>'+esc(p[1])+'</span><b>'+lgFmt(p[2],'JPY')+(rate?'<br><small class="muted">'+toT(p[2])+'</small>':'')+'</b></div>'}).join(''):'<div class="empty">目前不需要轉帳，大家都剛好。</div>')+
+    '<div class="how"><b>怎麼算</b><ol><li>每人應分攤 ＝ 總花費 ÷ '+names.length+' 人 ＝ '+lgFmt(share,'JPY')+'。</li><li>每人已出 ＝ 繳的公費 ＋ 自己墊付的錢。</li><li>已出 − 應分攤：正數是多出的錢，可收回；負數是不夠，要補。</li><li>「'+esc(holder)+'」手上還留著公費現金 '+lgFmt(potBal,'JPY')+'，那是大家的錢，要從他的結果扣掉。</li></ol></div>';
   /* people cards */
-  $('#lgPeople').innerHTML=needRate?'<div class="empty">先設定匯率。</div>':names.map(function(n){var v=net[n];
-    return '<div class="card"><h4>'+esc(n)+(n===holder?' <span class="cat">保管公費</span>':'')+'</h4>'+
-      '<div class="ln"><span>繳交公費</span><span>'+lgFmt(cont[n]||0,'TWD')+'</span></div>'+
-      '<div class="ln"><span>自己墊付</span><span>'+lgFmt(paid[n]||0,'TWD')+'</span></div>'+
-      '<div class="ln"><span>應分攤</span><span>'+lgFmt(share,'TWD')+'</span></div>'+
-      (n===holder?'<div class="ln"><span>手上公費餘額</span><span>−'+lgFmt(potBal,'TWD')+'</span></div>':'')+
-      '<div class="ln res"><span>結果</span>'+(Math.abs(v)<0.5?'<span>剛好</span>':v>0?'<span class="pos">可收回 '+lgFmt(v,'TWD')+'</span>':'<span class="neg">要補 '+lgFmt(-v,'TWD')+'</span>')+'</div></div>'}).join('');
+  $('#lgPeople').innerHTML=names.map(function(n){var v=net[n],isH=n===holder;
+    return '<div class="card"><h4>'+esc(n)+(isH?' <span class="cat">保管公費</span>':'')+'</h4>'+
+      '<div class="ln"><span>繳交公費</span><span>'+lgFmt(cont[n]||0,'JPY')+'</span></div>'+
+      '<div class="ln"><span>自己墊付</span><span>'+lgFmt(paid[n]||0,'JPY')+'</span></div>'+
+      '<div class="ln"><span>已出合計</span><span>'+lgFmt(out[n],'JPY')+'</span></div>'+
+      '<div class="ln"><span>應分攤</span><span>−'+lgFmt(share,'JPY')+'</span></div>'+
+      (isH?'<div class="ln"><span>手上剩的公費現金</span><span>−'+lgFmt(potBal,'JPY')+'</span></div>':'')+
+      '<div class="ln res"><span>結果</span>'+(Math.abs(v)<0.5?'<span>剛好</span>':v>0?'<span class="pos">可收回 '+lgFmt(v,'JPY')+'</span>':'<span class="neg">要補 '+lgFmt(-v,'JPY')+'</span>')+'</div>'+
+      (rate&&Math.abs(v)>=0.5?'<div class="ln" style="justify-content:flex-end"><small class="muted">'+toT(Math.abs(v))+'</small></div>':'')+'</div>'}).join('');
   /* categories */
-  var byCat={},mx=0;exp.forEach(function(r){var k=needRate?r.category+'（'+r.currency+'）':r.category;byCat[k]=(byCat[k]||0)+(needRate?r.amount:lgEq(r.amount,r.currency))});
+  var byCat={},mx=0;exp.forEach(function(r){byCat[r.category]=(byCat[r.category]||0)+toJ(r.amount,r.currency)});
   var keys=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});keys.forEach(function(k){mx=Math.max(mx,byCat[k])});
-  $('#lgCatStat').innerHTML=keys.length?keys.map(function(k){var cu=needRate?(/JPY/.test(k)?'JPY':'TWD'):'TWD';return '<div class="bar"><span>'+esc(k)+'</span><span class="tr2"><i style="width:'+(byCat[k]/mx*100).toFixed(1)+'%"></i></span><span>'+lgFmt(byCat[k],cu)+'</span></div>'}).join(''):'<p class="small muted">還沒有資料。</p>';
+  $('#lgCatStat').innerHTML=keys.length?keys.map(function(k){return '<div class="bar"><span>'+esc(k)+'</span><span class="tr2"><i style="width:'+(mx?(byCat[k]/mx*100).toFixed(1):0)+'%"></i></span><span>'+lgFmt(byCat[k],'JPY')+'</span></div>'}).join(''):'<p class="small muted">還沒有資料。</p>';
   /* list */
   var sorted=rows.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.updatedAt<b.updatedAt?1:-1)});
   $('#lgCnt').textContent=sorted.length?'（'+sorted.length+' 筆）':'';
   $('#lgList').innerHTML=sorted.length?sorted.map(function(r){var isI=r.type==='inc';
-    return '<div class="ex'+(isI?' inc':'')+'"><div><div class="t1">'+esc(r.item)+'</div><div class="t2"><span>'+esc(r.date.slice(5).replace('-','/'))+'</span><span class="cat'+(isI?' in':'')+'">'+esc(isI?'公費收入':r.category)+'</span><span>'+esc(r.payer)+(isI?' 繳':' 付')+'</span></div></div><div class="amt">'+(isI?'+':'')+lgFmt(r.amount,r.currency)+(r.currency==='JPY'&&rate?'<small>≈ '+lgFmt(r.amount*rate,'TWD')+'</small>':'')+'</div><div class="acts"><button class="btn sm" type="button" data-a="edit" data-id="'+esc(r.id)+'">編輯</button><button class="btn sm dng" type="button" data-a="del" data-id="'+esc(r.id)+'">刪除</button></div></div>'}).join(''):'<div class="empty">還沒有花費。用上方表單新增第一筆。</div>';
+    return '<div class="ex'+(isI?' inc':'')+'"><div><div class="t1">'+esc(r.item)+'</div><div class="t2"><span>'+esc(r.date.slice(5).replace('-','/'))+'</span><span class="cat'+(isI?' in':'')+'">'+esc(isI?'公費收入':r.category)+'</span><span>'+esc(r.payer)+(isI?' 繳':' 付')+'</span></div></div><div class="amt">'+(isI?'+':'')+lgFmt(r.amount,r.currency)+(rate?'<small>≈ '+(r.currency==='JPY'?lgFmt(r.amount*rate,'TWD'):lgFmt(r.amount/rate,'JPY'))+'</small>':'')+'</div><div class="acts"><button class="btn sm" type="button" data-a="edit" data-id="'+esc(r.id)+'">編輯</button><button class="btn sm dng" type="button" data-a="del" data-id="'+esc(r.id)+'">刪除</button></div></div>'}).join(''):'<div class="empty">還沒有花費。用上方表單新增第一筆。</div>';
 }
 
 /* ---------- toast ---------- */
