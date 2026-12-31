@@ -229,15 +229,25 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .pay .arr{color:var(--amber-ink);font-weight:700;font-size:14px}
 .how{margin-top:12px;font-size:14px;color:var(--ink2);background:var(--surface2);border-radius:12px;padding:12px 16px}
 .how ol{margin:6px 0 0 18px;display:grid;gap:3px}
-.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;align-items:center}
-.ex .t1{font-weight:700;overflow-wrap:anywhere}
-.ex .t2{font-size:13.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.ex .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;font-size:17px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;background:var(--surface);border:1px solid var(--line);border-left-width:5px;border-radius:12px;padding:11px 14px;margin-bottom:8px;align-items:start}
+.ex.inc{border-left-color:var(--ok)}
+.ex.exp{border-left-color:var(--amber)}
+.ex .t1{font-weight:700;overflow-wrap:anywhere;line-height:1.35}
+.ex .t2{font-size:13.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px}
+.ex .dt{font-variant-numeric:tabular-nums}
+.ex .py{min-width:2.4em;font-weight:600;color:var(--ink)}
+.ex .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;font-size:17px;white-space:nowrap}
 .ex .amt small{display:block;font-size:12px;font-weight:500;color:var(--ink2)}
 .ex .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
-.ex.inc{border-left:4px solid var(--ok)}
-.cat{border-radius:999px;padding:0 9px;font-size:12.5px;font-weight:700;background:var(--ice-soft);color:var(--ice-ink)}
+.cat{border-radius:999px;padding:0 9px;font-size:12.5px;font-weight:700;background:var(--ice-soft);color:var(--ice-ink);white-space:nowrap}
 .cat.in{background:var(--ok);color:#fff}
+.cat.out{background:var(--amber-soft);color:var(--amber-ink)}
+.stp{margin-bottom:14px}
+.stp-h{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.stp-h b{display:block;font-size:16px}
+.stp-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--night);color:var(--night-ink);display:grid;place-items:center;font-weight:700;font-size:15px}
+.pay b small{font-size:12.5px;font-weight:500;display:block}
+.howl{margin:0 0 0 18px;display:grid;gap:6px;font-size:14.5px;color:var(--ink2)}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink2)}
 .warn{background:var(--amber-soft);color:var(--amber-ink);border-radius:12px;padding:10px 14px;font-size:14.5px;margin-top:12px}
 .shoplist{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
@@ -848,9 +858,21 @@ function lgRender(){
   names.forEach(function(n){out[n]=(cont[n]||0)+(paid[n]||0);net[n]=out[n]-share-(n===holder?potBal:0)});
   var cr=[],db=[];names.forEach(function(n){if(net[n]>0.5)cr.push([n,net[n]]);else if(net[n]<-0.5)db.push([n,-net[n]])});
   var pay=[],i=0,j=0;while(i<db.length&&j<cr.length){var m=Math.min(db[i][1],cr[j][1]);pay.push([db[i][0],cr[j][0],m]);db[i][1]-=m;cr[j][1]-=m;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++}
+  /* 兩步驟：1 退還剩下的公費；2 結算墊付 */
+  var persTotal=0;names.forEach(function(n){persTotal+=paid[n]||0});
+  var perShare=persTotal/names.length,potShare=potPaid/names.length;
+  var refund={},d={};names.forEach(function(n){refund[n]=(cont[n]||0)-potShare;d[n]=(paid[n]||0)-perShare});
+  var jt=function(v){return lgFmt(v,'JPY')+(rate?'<small class="muted"> '+toT(v)+'</small>':'')};
+  var s1='',others=names.filter(function(n){return n!==holder});
+  others.forEach(function(n){var v=refund[n];if(Math.abs(v)<0.5)return;
+    s1+=v>0?'<div class="pay"><span>'+esc(holder)+'</span><span class="arr">退給</span><span>'+esc(n)+'</span><b>'+jt(v)+'</b></div>':'<div class="pay"><span>'+esc(n)+'</span><span class="arr">補給</span><span>'+esc(holder)+'</span><b>'+jt(-v)+'</b></div>'});
+  var c2=[],d2=[];names.forEach(function(n){if(d[n]>0.5)c2.push([n,d[n]]);else if(d[n]<-0.5)d2.push([n,-d[n]])});
+  var s2='',i2=0,j2=0;while(i2<d2.length&&j2<c2.length){var m2=Math.min(d2[i2][1],c2[j2][1]);s2+='<div class="pay"><span>'+esc(d2[i2][0])+'</span><span class="arr">轉給</span><span>'+esc(c2[j2][0])+'</span><b>'+jt(m2)+'</b></div>';d2[i2][1]-=m2;c2[j2][1]-=m2;if(d2[i2][1]<0.5)i2++;if(c2[j2][1]<0.5)j2++}
   $('#lgSettle').innerHTML=!rows.length?'<div class="empty">還沒有資料。</div>':
-    (pay.length?pay.map(function(p){return '<div class="pay"><span>'+esc(p[0])+'</span><span class="arr">轉給</span><span>'+esc(p[1])+'</span><b>'+lgFmt(p[2],'JPY')+(rate?'<br><small class="muted">'+toT(p[2])+'</small>':'')+'</b></div>'}).join(''):'<div class="empty">目前不需要轉帳，大家都剛好。</div>')+
-    '<div class="how"><b>怎麼算</b><ol><li>每人應分攤 ＝ 總花費 ÷ '+names.length+' 人 ＝ '+lgFmt(share,'JPY')+'。</li><li>每人已出 ＝ 繳的公費 ＋ 自己墊付的錢。</li><li>已出 − 應分攤：正數是多出的錢，可收回；負數是不夠，要補。</li><li>「'+esc(holder)+'」手上還留著公費現金 '+lgFmt(potBal,'JPY')+'，那是大家的錢，要從他的結果扣掉。</li></ol></div>';
+    '<div class="stp"><div class="stp-h"><span class="stp-n">1</span><div><b>退還剩下的公費</b><span class="small muted">公費餘額 '+lgFmt(potBal,'JPY')+'，保管人「'+esc(holder)+'」退給大家（每人先扣掉公費已花的 '+lgFmt(potShare,'JPY')+'）</span></div></div>'+(s1||'<div class="empty">沒有公費要退。</div>')+'</div>'+
+    '<div class="stp"><div class="stp-h"><span class="stp-n">2</span><div><b>算大家墊付的錢</b><span class="small muted">個人墊付共 '+lgFmt(persTotal,'JPY')+'，每人分攤 '+lgFmt(perShare,'JPY')+'</span></div></div>'+(s2||'<div class="empty">沒有墊付要算。</div>')+'</div>'+
+    '<details class="gd"><summary>合併成最少筆數（想少轉幾次再看）</summary><div class="gd-b" style="display:block">'+(pay.length?pay.map(function(p){return '<div class="pay"><span>'+esc(p[0])+'</span><span class="arr">轉給</span><span>'+esc(p[1])+'</span><b>'+jt(p[2])+'</b></div>'}).join(''):'<div class="empty">目前不需要轉帳。</div>')+'<p class="small muted" style="margin-top:6px">步驟 1 和 2 合在一起，把能互相抵銷的轉帳合併。每個人最後收到或付出的總額，跟分兩步算是一樣的。</p></div></details>'+
+    '<details class="gd"><summary>怎麼算</summary><div class="gd-b" style="display:block"><ol class="howl"><li>公費：每人已繳的公費，扣掉公費已花的錢的平均分攤，剩下的就是要退還的。保管人手上有這些現金，由他退給大家。</li><li>墊付：把大家自己墊付的錢加總，平均分給 '+names.length+' 人，多墊的人收回，少付的人補給他。</li><li>步驟 1 和 2 是分開算的，所以不會有「芳少拿到錢」的問題：公費退款一定是全額退。</li></ol></div></details>';
   /* people cards */
   $('#lgPeople').innerHTML=names.map(function(n){var v=net[n],isH=n===holder;
     return '<div class="card"><h4>'+esc(n)+(isH?' <span class="cat">保管公費</span>':'')+'</h4>'+
@@ -869,7 +891,7 @@ function lgRender(){
   var sorted=rows.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.updatedAt<b.updatedAt?1:-1)});
   $('#lgCnt').textContent=sorted.length?'（'+sorted.length+' 筆）':'';
   $('#lgList').innerHTML=sorted.length?sorted.map(function(r){var isI=r.type==='inc';
-    return '<div class="ex'+(isI?' inc':'')+'"><div><div class="t1">'+esc(r.item)+'</div><div class="t2"><span>'+esc(r.date)+'</span><span class="cat'+(isI?' in':'')+'">'+esc(isI?'公費收入':r.category)+'</span><span>'+esc(r.payer)+(isI?' 繳':' 付')+'</span></div></div><div class="amt">'+(isI?'+':'')+lgFmt(r.amount,r.currency)+(rate?'<small>≈ '+(r.currency==='JPY'?lgFmt(r.amount*rate,'TWD'):lgFmt(r.amount/rate,'JPY'))+'</small>':'')+'</div><div class="acts"><button class="btn sm" type="button" data-a="edit" data-id="'+esc(r.id)+'">編輯</button><button class="btn sm dng" type="button" data-a="del" data-id="'+esc(r.id)+'">刪除</button></div></div>'}).join(''):'<div class="empty">還沒有花費。用上方表單新增第一筆。</div>';
+    return '<div class="ex '+(isI?'inc':'exp')+'"><div class="exm"><div class="t1">'+esc(r.item)+'</div><div class="t2"><span class="dt">'+esc(r.date)+'</span><span class="py">'+esc(r.payer)+'</span><span class="cat '+(isI?'in':'out')+'">'+esc(isI?'公費收入':r.category+'支出')+'</span></div></div><div class="amt '+(isI?'pos':'')+'">'+(isI?'+':'')+lgFmt(r.amount,r.currency)+(rate?'<small>≈ '+(r.currency==='JPY'?lgFmt(r.amount*rate,'TWD'):lgFmt(r.amount/rate,'JPY'))+'</small>':'')+'</div><div class="acts"><button class="btn sm" type="button" data-a="edit" data-id="'+esc(r.id)+'">編輯</button><button class="btn sm dng" type="button" data-a="del" data-id="'+esc(r.id)+'">刪除</button></div></div>'}).join(''):'<div class="empty">還沒有花費。用上方表單新增第一筆。</div>';
 }
 
 /* ---------- toast ---------- */
